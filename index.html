@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdom of Life — 100 Triết Lý Nhân Sinh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFFFF;
+    --ink: #1C1917;
+    --ink-soft: #44403C;
+    --ink-muted: #78716C;
+    --gold: #B8860B;
+    --gold-light: #D4A017;
+    --gold-pale: #FDF3DC;
+    --sage: #5B7553;
+    --sage-light: #EEF3EC;
+    --indigo: #3B4F8A;
+    --indigo-light: #EEF0F9;
+    --rose: #9B4B4B;
+    --rose-light: #FBF0F0;
+    --teal: #2D7A72;
+    --teal-light: #EBF5F4;
+    --border: #E8E0D5;
+    --shadow: rgba(28,25,23,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #1C1917 0%, #2C2420 50%, #1C1917 100%);
+    padding: 56px 32px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(184,134,11,0.18) 0%, transparent 70%);
+  }
+  .header-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: #FAF7F2;
+    line-height: 1.15;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .header-title span { color: var(--gold-light); }
+  .header-sub {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    color: #A8A29E;
+    font-style: italic;
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    position: relative;
+  }
+  .meta-item {
+    text-align: center;
+  }
+  .meta-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #78716C;
+  }
+
+  /* CONTROLS */
+  .controls {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .controls-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+  }
+  #searchInput {
+    width: 100%;
+    padding: 9px 12px 9px 36px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  #searchInput:focus { border-color: var(--gold); }
+
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--ink-soft);
+    transition: all 0.18s;
+    font-family: 'Inter', sans-serif;
+  }
+  .tab:hover { border-color: var(--gold); color: var(--gold); }
+  .tab.active { background: var(--ink); border-color: var(--ink); color: #FAF7F2; }
+
+  /* GRID */
+  .main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  .results-count {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--warm-white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px var(--shadow); }
+  .card.open { border-color: var(--gold); box-shadow: 0 6px 28px rgba(184,134,11,0.12); }
+
+  .card-header {
+    padding: 18px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    user-select: none;
+  }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 28px;
+    margin-top: 2px;
+  }
+  .card-title-wrap { flex: 1; }
+  .card-cat {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .card-en {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 3px;
+  }
+  .card-arrow {
+    font-size: 18px;
+    color: var(--ink-muted);
+    transition: transform 0.3s;
+    margin-top: 2px;
+  }
+  .card.open .card-arrow { transform: rotate(180deg); color: var(--gold); }
+
+  .card-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  .card-quote {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    margin: 14px 0 12px;
+    background: var(--gold-pale);
+    border-radius: 0 6px 6px 0;
+  }
+  .card-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .card-text b { color: var(--ink); font-weight: 600; }
+  .example-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .example-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .example-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* Category colors */
+  .cat-nhan-sinh { --cat-color: var(--sage); --cat-bg: var(--sage-light); }
+  .cat-tu-duy    { --cat-color: var(--indigo); --cat-bg: var(--indigo-light); }
+  .cat-quyet-dinh { --cat-color: var(--rose); --cat-bg: var(--rose-light); }
+  .cat-hanh-dong { --cat-color: var(--teal); --cat-bg: var(--teal-light); }
+  .cat-triet-hoc { --cat-color: var(--gold); --cat-bg: var(--gold-pale); }
+  .cat-tam-ly    { --cat-color: #7B5EA7; --cat-bg: #F3EEF8; }
+
+  .card-cat { color: var(--cat-color); }
+  .card.open .card-header { background: color-mix(in srgb, var(--cat-bg) 60%, white); }
+  .tag { background: var(--cat-bg); color: var(--cat-color); }
+
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--ink-muted);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <p class="header-eyebrow">Rolf Dobelli · Triết học Đông–Tây · Mental Models</p>
+  <h1 class="header-title">Wisdom of <span>Life</span></h1>
+  <p class="header-sub">100 Triết Lý Nhân Sinh — Từ Cổ Đại Đến Hiện Đại</p>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-num">100</span><span class="meta-label">Triết Lý</span></div>
+    <div class="meta-item"><span class="meta-num">6</span><span class="meta-label">Chủ Đề</span></div>
+    <div class="meta-item"><span class="meta-num">2</span><span class="meta-label">Nền Văn Hóa</span></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Tìm kiếm triết lý…">
+    </div>
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="all">Tất cả</button>
+      <button class="tab" data-filter="nhan-sinh">🌿 Nhân Sinh</button>
+      <button class="tab" data-filter="tu-duy">💡 Tư Duy</button>
+      <button class="tab" data-filter="quyet-dinh">⚖️ Quyết Định</button>
+      <button class="tab" data-filter="hanh-dong">🔥 Hành Động</button>
+      <button class="tab" data-filter="triet-hoc">🏛️ Triết Học</button>
+      <button class="tab" data-filter="tam-ly">🧠 Tâm Lý</button>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <p class="results-count" id="resultsCount">Hiển thị 100 / 100 triết lý</p>
+  <div class="grid" id="cardGrid"></div>
+</main>
+
+<script>
+const data = [
+  // === NHÂN SINH ===
+  {
+    id:1, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Nghệ Thuật Bỏ Qua", en:"The Art of Omission",
+    quote:"Sự hoàn hảo không đạt được khi không còn gì để thêm vào, mà khi không còn gì để bỏ đi nữa. — Antoine de Saint-Exupéry",
+    content:`Dobelli gọi đây là <b>Via Negativa</b> — con đường phủ định. Triết học Đạo Đức Kinh dạy: <b>Vi học nhật ích, vi đạo nhật tổn</b> (học thì thêm, đạo thì bớt). Cuộc sống chất lượng không đến từ việc tích lũy thêm — mà từ việc loại bỏ những gì không cần thiết: cam kết thừa, thông tin thừa, mối quan hệ thừa. Mental model: <b>Inversion</b> — thay vì hỏi "làm gì để hạnh phúc?", hỏi "điều gì đang cản trở hạnh phúc của ta?"`,
+    example:"Warren Buffett nói: điều quan trọng nhất là 'học cách nói không'. Ông có danh sách 25 mục tiêu, và 20 mục dưới cùng ông gọi là 'Avoid at all cost list' — không phải vì chúng tệ, mà vì chúng phân tán sự tập trung.",
+    tags:["Via Negativa","Inversion","Essentialism"]
+  },
+  {
+    id:2, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Vô Thường Là Bản Chất", en:"Impermanence",
+    quote:"Không ai tắm hai lần trên cùng một dòng sông. — Heraclitus",
+    content:`Phật giáo đặt <b>Vô Thường (Anicca)</b> là một trong Tam Pháp Ấn. Mọi thứ đều đang trong trạng thái chuyển động — cảm xúc, mối quan hệ, tài sản, danh tiếng. Mental model: <b>Mean Reversion</b> — mọi cực đoan đều có xu hướng quay về mức trung bình. Người thấu hiểu vô thường không hoảng loạn khi mọi thứ suy giảm, cũng không tự mãn khi đỉnh cao. Stoics gọi đây là <b>Memento Mori</b> — nhớ rằng ngươi sẽ chết, để sống trọn vẹn hơn.`,
+    example:"Nhà đầu tư thất bại thường gặp 'Peak-End Rule' — họ đánh giá giai đoạn thành công như thể nó sẽ mãi mãi. Người hiểu vô thường luôn chuẩn bị cho chu kỳ tiếp theo.",
+    tags:["Vô Thường","Memento Mori","Mean Reversion"]
+  },
+  {
+    id:3, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Vòng Tròn Năng Lực", en:"Circle of Competence",
+    quote:"Biết người là trí, tự biết mình là sáng. — Lão Tử",
+    content:`Charlie Munger và Warren Buffett sử dụng khái niệm <b>Circle of Competence</b> — một vòng tròn xác định ranh giới những gì bạn thực sự hiểu sâu. Nguy hiểm không nằm ở việc vòng tròn nhỏ, mà ở việc không biết ranh giới của nó. <b>Dunning-Kruger Effect</b> mô tả chính xác điều này: người kém năng lực thường tự tin thái quá vì họ không đủ năng lực để nhận ra sự thiếu hụt của mình.`,
+    example:"Một bác sĩ giỏi không nhất thiết giỏi đầu tư chứng khoán. Khi họ nhảy vào thị trường tài chính mà không nhận ra ranh giới năng lực, thất bại gần như chắc chắn.",
+    tags:["Circle of Competence","Dunning-Kruger","Self-awareness"]
+  },
+  {
+    id:4, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Hạnh Phúc Là Quá Trình", en:"Happiness as Process",
+    quote:"Đường đi là đường đi, không có đường đến hạnh phúc. — Thích Nhất Hạnh",
+    content:`Tâm lý học hiện đại gọi hiện tượng <b>Hedonic Adaptation</b> — bộ não nhanh chóng quen với mọi thứ, kể cả những điều tốt đẹp. Chiếc xe mới, ngôi nhà mới, vị trí công việc mới — tất cả đều trở nên "bình thường" sau vài tuần. Triết học Phật giáo và Stoic gặp nhau ở điểm này: hạnh phúc bền vững đến từ <b>chất lượng của sự chú ý</b>, không phải từ hoàn cảnh bên ngoài.`,
+    example:"Nghiên cứu về người trúng xổ số và người bị tàn tật cho thấy: sau 1 năm, mức độ hạnh phúc của cả hai nhóm đều trở về gần mức ban đầu. Đây là bằng chứng mạnh nhất về Hedonic Adaptation.",
+    tags:["Hedonic Adaptation","Mindfulness","Process vs Outcome"]
+  },
+  {
+    id:5, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Sống Theo Bản Chất", en:"Living According to Nature",
+    quote:"Theo bản chất sự vật mà làm việc, thì không đòi hỏi nghệ thuật. — Epictetus",
+    content:`Triết học Stoic kêu gọi con người <b>sống thuận theo bản chất (kata phusin)</b> — không chỉ nghĩa là thiên nhiên, mà còn là bản chất lý trí của con người. Triết học Nho giáo tương tự gọi là <b>Chính Danh</b> — mỗi người có vai trò và phải thực hiện đúng vai trò đó. Mental model: <b>First Principles Thinking</b> — quay về những nguyên lý nền tảng của chính mình, không bắt chước người khác.`,
+    example:"Steve Jobs từ chối làm thứ gì mà ông không tin là đẹp và ý nghĩa. Đây không phải ngoan cố — đó là sống theo First Principles của riêng ông.",
+    tags:["First Principles","Authentic Self","Stoicism"]
+  },
+  {
+    id:6, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Kỷ Luật Là Tự Do", en:"Discipline Equals Freedom",
+    quote:"Không ai tự do hơn người không có gì để mất. — Epictetus",
+    content:`Nghịch lý của tự do: những người tự do nhất thường là những người kỷ luật nhất. <b>Delayed Gratification</b> — khả năng từ bỏ phần thưởng ngay lập tức để đạt phần thưởng lớn hơn sau này — là một trong những dự báo mạnh nhất của thành công. Nghiên cứu Marshmallow Test của Walter Mischel chứng minh điều này. Triết học Thiền gọi đây là <b>Định (Samādhi)</b> — tâm không bị cuốn đi bởi kích thích nhất thời.`,
+    example:"Jocko Willink, cựu Navy SEAL, thức dậy lúc 4:30 sáng mỗi ngày không phải vì bị ép buộc, mà vì ông hiểu: kỷ luật sáng sớm tạo ra tự do cả ngày.",
+    tags:["Delayed Gratification","Self-Discipline","Freedom Paradox"]
+  },
+  {
+    id:7, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Nhân Quả Dài Hạn", en:"Long-term Causality",
+    quote:"Gieo nhân nào, gặt quả nấy. — Kinh Phật",
+    content:`Mental model <b>Second-Order Thinking</b> của Howard Marks: đừng chỉ hỏi "điều này sẽ xảy ra gì?", mà hỏi "và sau đó thì sao? và sau đó nữa thì sao?" Hầu hết người ra quyết định tệ vì họ chỉ nhìn thấy <b>First-Order Effect</b> (hiệu ứng tức thì). Luật nhân quả không mang màu sắc tôn giáo — đây là một nguyên lý hệ thống: mọi hành động đều có hậu quả lan rộng theo thời gian.`,
+    example:"Ăn đường nhiều (first order: ngon, hạnh phúc ngay lập tức) → tăng cân, tiểu đường (second order) → chi phí y tế, giảm tuổi thọ (third order).",
+    tags:["Second-Order Thinking","Causality","Systems Thinking"]
+  },
+  {
+    id:8, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Chấp Nhận Không Kiểm Soát Được", en:"Dichotomy of Control",
+    quote:"Hãy phân biệt: những gì tùy thuộc ta, và những gì không tùy thuộc ta. — Epictetus",
+    content:`Đây là trái tim của Stoic: <b>Dichotomy of Control</b>. Epictetus — người từng là nô lệ — dạy: thân xác, danh tiếng, tài sản đều nằm ngoài tầm kiểm soát. Chỉ có <b>phán đoán, ý định, phản ứng</b> là thuộc về ta. Tâm lý học hiện đại gọi điều này là <b>Locus of Control</b>. Người có locus nội tâm mạnh — tin rằng họ kiểm soát được cuộc đời — thường sống khỏe và thành công hơn.`,
+    example:"Bạn không kiểm soát được thị trường chứng khoán, nhưng kiểm soát được tỷ lệ tiết kiệm, chiến lược đầu tư, và phản ứng khi thị trường sụp đổ.",
+    tags:["Dichotomy of Control","Locus of Control","Stoicism"]
+  },
+  {
+    id:9, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Thói Quen Tạo Nên Con Người", en:"Habits as Identity",
+    quote:"Chúng ta là những gì chúng ta lặp đi lặp lại. — Aristotle",
+    content:`James Clear trong Atomic Habits xây dựng trên nền tảng Aristotle: <b>Identity-Based Habits</b> — thói quen bền vững nhất đến từ thay đổi danh tính, không chỉ hành vi. Thay vì "tôi muốn chạy bộ" → "tôi là người chạy bộ". <b>Neuroplasticity</b> — khả năng não tái cấu trúc — là cơ sở khoa học: mỗi lần thực hành một thói quen, các kết nối thần kinh được củng cố qua cơ chế <b>Hebbian Learning</b>.`,
+    example:"Người muốn viết sách thường thất bại khi họ cố viết 1000 chữ/ngày. Người thành công bắt đầu từ 'tôi là nhà văn' và viết dù chỉ 1 câu — consistency > intensity.",
+    tags:["Identity-Based Habits","Neuroplasticity","Compound Effect"]
+  },
+  {
+    id:10, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Chết Để Sống Trọn", en:"Memento Mori — Remember Death",
+    quote:"Hãy triết học về cái chết, tức là học cách sống. — Montaigne",
+    content:`Stoics thực hành <b>Meditatio Mortis</b> — suy nghĩ về cái chết mỗi ngày. Không phải để bi quan, mà để <b>khuếch đại trải nghiệm hiện tại</b>. Nhật Bản có khái niệm <b>Mono no Aware</b> — vẻ đẹp của sự phù du, nỗi buồn dịu dàng trước sự qua đi. Tâm lý học gọi đây là <b>Terror Management Theory</b>: nhận thức về cái chết thúc đẩy con người tạo ra ý nghĩa, di sản, kết nối.`,
+    example:"Steve Jobs nói: 'Nhớ rằng tôi sẽ chết sớm là công cụ quan trọng nhất giúp tôi đưa ra những quyết định lớn trong cuộc đời.' Bài phát biểu Stanford 2005.",
+    tags:["Memento Mori","Mortality Salience","Meaning-Making"]
+  },
+  {
+    id:11, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Biết Đủ Là Đủ", en:"Sufficiency — Enough",
+    quote:"Người biết đủ luôn đủ. — Lão Tử",
+    content:`<b>Sufficiency</b> không phải là bằng lòng với kém cỏi — đó là khả năng nhận ra điểm mà "thêm" không còn tạo ra giá trị thực sự nữa. Kinh tế học gọi đây là <b>Diminishing Marginal Utility</b> — đồng dollar thứ 100,000 mang lại ít hạnh phúc hơn đồng dollar thứ nhất. Lão Tử và John Bogle (nhà sáng lập Vanguard) lạ thay lại đồng điệu: "Đủ là một từ tôi ước mình biết sớm hơn."`,
+    example:"Jeff Bezos đặt câu hỏi cho nhân viên: 'Bạn đang tối ưu hóa điều gì?' Nhiều người không thể trả lời — vì họ tối ưu hóa mọi thứ, tức là không có định nghĩa 'đủ'.",
+    tags:["Sufficiency","Diminishing Returns","Minimalism"]
+  },
+  {
+    id:12, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Tập Trung Vào Nỗ Lực, Không Phải Kết Quả", en:"Process over Outcome",
+    quote:"Hành động không chờ đợi thành quả. — Bhagavad Gita",
+    content:`Bhagavad Gita dạy <b>Nishkama Karma</b> — hành động mà không bám víu vào kết quả. Stoic gọi tương đương là <b>Preferred Indifferents</b> — bạn cố gắng hết mình, nhưng không để kết quả quyết định bản sắc. Hiện đại, tâm lý học phân biệt <b>Ego-Involved</b> (gắn kết cái tôi vào kết quả) và <b>Task-Involved</b> (tập trung vào quá trình). Người task-involved ít lo âu hơn và nghịch lý thay, thường đạt kết quả tốt hơn.`,
+    example:"Cầu thủ tennis sợ thua thường tệ hơn ở điểm quyết định vì họ ego-involved. Người tập trung vào từng cú đánh (process) thực hiện tốt hơn dưới áp lực.",
+    tags:["Process vs Outcome","Nishkama Karma","Flow State"]
+  },
+  {
+    id:13, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Tổng Hợp Là Hành Trình Học Hỏi", en:"Synthesis — Integration of Knowledge",
+    quote:"Người học rộng nhưng không tổng hợp giống như người ăn nhiều nhưng không tiêu hóa được. — Seneca",
+    content:`Seneca cảnh báo về <b>Info-Gluttony</b>: thu thập thông tin mà không có khả năng tích hợp là vô nghĩa. Mental model <b>Latticework of Mental Models</b> (Charlie Munger) đề xuất: cần xây dựng khung xương của nhiều lĩnh vực (vật lý, sinh học, tâm lý, kinh tế) để tư duy liên ngành. Đây là đối trọng của chuyên môn hóa hẹp — vừa sâu trong một lĩnh vực, vừa rộng đủ để nhìn thấy kết nối.`,
+    example:"Einstein không phải nhà toán học giỏi nhất, nhưng ông có khả năng tổng hợp vật lý, triết học, và tư duy hình ảnh theo cách không ai khác làm được.",
+    tags:["Mental Models","Latticework","Interdisciplinary Thinking"]
+  },
+  {
+    id:14, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Sự Cô Đơn Có Giá Trị", en:"Solitude as Resource",
+    quote:"Hãy học cách sống một mình với chính mình. — Blaise Pascal",
+    content:`Pascal viết: "Tất cả bất hạnh của con người xuất phát từ một điều: họ không thể ngồi yên trong phòng mình." Nghiên cứu neuroscience hiện đại ủng hộ: <b>Default Mode Network (DMN)</b> — mạng lưới não kích hoạt khi không có kích thích từ bên ngoài — là không gian xử lý ký ức, lên kế hoạch và tạo ra ý nghĩa. Khi ta liên tục kích thích, DMN không có cơ hội hoạt động.`,
+    example:"Cal Newport trong Deep Work: trí thức hiện đại mất dần khả năng tập trung vì họ lấp đầy mọi khoảnh khắc rảnh bằng điện thoại. Những khoảnh khắc trống mới là nơi ý tưởng được sinh ra.",
+    tags:["Solitude","Default Mode Network","Deep Work"]
+  },
+  {
+    id:15, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Mối Quan Hệ Là Đầu Tư", en:"Relationships as Capital",
+    quote:"Một người bạn tốt là gia tài. — Aristotle",
+    content:`Aristotle phân loại tình bạn thành 3 loại: <b>Utility friendship</b> (dựa trên lợi ích), <b>Pleasure friendship</b> (dựa trên niềm vui), và <b>Virtue friendship</b> (dựa trên đức hạnh). Chỉ loại thứ ba mới bền vững. Harvard Study of Adult Development — nghiên cứu 80 năm — kết luận: <b>chất lượng của các mối quan hệ là dự báo mạnh nhất của tuổi thọ và hạnh phúc</b>, vượt qua cả sức khỏe thể chất và tài sản.`,
+    example:"Người cô đơn có nguy cơ tử vong sớm cao hơn người hút thuốc 15 điếu/ngày — theo nghiên cứu của Julianne Holt-Lunstad, 2015.",
+    tags:["Social Capital","Virtue Friendship","Longevity"]
+  },
+  {
+    id:16, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Tha Thứ Là Tự Giải Phóng", en:"Forgiveness as Liberation",
+    quote:"Tha thứ không phải vì người kia xứng đáng, mà vì bạn xứng đáng được thanh thản.",
+    content:`Tâm lý học tích cực nghiên cứu <b>Forgiveness</b> không phải như một đức hạnh đạo đức mà như một chiến lược sức khỏe: những người không tha thứ mang theo <b>Cortisol</b> (hormone stress) cao hơn, huyết áp cao hơn, và ngủ kém hơn. Phật giáo nói: "Tức giận giống như uống thuốc độc và chờ người kia chết." Nghiên cứu của Fred Luskin tại Stanford cho thấy thực hành tha thứ giảm đáng kể các triệu chứng trầm cảm và lo âu.`,
+    example:"Nelson Mandela sau 27 năm tù đã nói: 'Khi tôi bước ra khỏi cổng tù, tôi biết nếu không để lại sự cay đắng và thù hận phía sau, tôi vẫn còn trong tù.'",
+    tags:["Forgiveness","Emotional Freedom","Cortisol Regulation"]
+  },
+  {
+    id:17, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Sự Biết Ơn Là Thực Hành", en:"Gratitude Practice",
+    quote:"Không phải hạnh phúc mới biết ơn, mà biết ơn mới hạnh phúc. — Francis Bacon",
+    content:`Neuroscience xác nhận: <b>Gratitude activates dopamine</b> — khi ta biết ơn, não tiết ra dopamine và serotonin. Quan trọng hơn: thực hành biết ơn thay đổi <b>Attention Bias</b> — não bắt đầu chú ý đến những gì có, thay vì những gì thiếu. Triết học Phật giáo gọi đây là <b>Mudita</b> — hỷ lạc, niềm vui trong sự tồn tại đơn giản. Nhật ký biết ơn (3 điều/ngày) là một trong các công cụ được chứng minh hiệu quả nhất của Positive Psychology.`,
+    example:"Martin Seligman, cha đẻ Positive Psychology, giao bài tập 'Three Good Things': mỗi tối viết 3 điều tốt xảy ra và lý do tại sao. Sau 6 tuần, 94% người tham gia cảm thấy hạnh phúc hơn đáng kể.",
+    tags:["Gratitude","Attention Bias","Positive Psychology"]
+  },
+  {
+    id:18, cat:"nhan-sinh", catLabel:"🌿 Nhân Sinh",
+    vi:"Gương Là Bản Thân Mình", en:"Self-Reflection as Mirror",
+    quote:"Hãy biết chính mình. — Khắc trên đền Delphi",
+    content:`<b>Socratic Method</b> bắt đầu từ "Tôi chỉ biết rằng tôi không biết gì." Tự nhận thức là nền tảng của mọi phát triển. <b>Johari Window</b> (Joseph Luft & Harrington Ingham) mô tả: có những phần ta biết về mình, những phần người khác thấy nhưng ta không thấy (blind spots), và những phần không ai biết. Thực hành phản chiếu (journaling, meditation, feedback) mở rộng vùng "ta biết về ta".`,
+    example:"Jeff Bezos dùng 'Future Press Release' như một công cụ phản chiếu: trước khi ra quyết định lớn, ông viết thông cáo báo chí như thể đã thực hiện thành công — để nhìn rõ mình thực sự muốn gì.",
+    tags:["Self-Awareness","Johari Window","Metacognition"]
+  },
+
+  // === TƯ DUY ===
+  {
+    id:19, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Bản Đồ Không Phải Lãnh Thổ", en:"Map is Not the Territory",
+    quote:"Bản đồ không phải là vùng đất. — Alfred Korzybski",
+    content:`Một trong những mental model căn bản nhất: mọi <b>mô hình, khung lý thuyết, bản đồ tư duy</b> đều chỉ là sự đơn giản hóa của thực tế. Chúng hữu ích — nhưng luôn thiếu sót. Sai lầm nhận thức lớn là nhầm lẫn mô hình với thực tế. George Box nói: "All models are wrong, but some are useful." Triết học Phật giáo tương đương: <b>ngón tay chỉ trăng không phải trăng</b> — đừng nhìn ngón tay khi bạn muốn thấy trăng.`,
+    example:"GDP là bản đồ hữu ích để đo nền kinh tế — nhưng nó bỏ qua hạnh phúc, bất bình đẳng, sức khỏe tinh thần. Chính sách chỉ dựa trên GDP là nhầm bản đồ với lãnh thổ.",
+    tags:["Map vs Territory","Mental Models","Epistemic Humility"]
+  },
+  {
+    id:20, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Tư Duy Xác Suất", en:"Probabilistic Thinking",
+    quote:"Chắc chắn là ảo tưởng. Xác suất là thực tế.",
+    content:`Thế giới không vận hành theo logic nhị phân (đúng/sai) mà theo phân bố xác suất. <b>Bayesian Thinking</b> — cập nhật niềm tin dựa trên bằng chứng mới — là nền tảng của tư duy khoa học và ra quyết định tốt. Dobelli cảnh báo về <b>Hindsight Bias</b>: sau khi sự kiện xảy ra, ta có cảm giác mình đã "biết trước". Điều này bóp méo khả năng đánh giá xác suất thực sự của các sự kiện tương lai.`,
+    example:"Đội tốt nhất trong bóng đá chỉ thắng khoảng 60% trận. Người ra quyết định giỏi chấp nhận: quyết định đúng có thể cho kết quả xấu, và quyết định sai đôi khi cho kết quả tốt. Đánh giá theo quá trình, không chỉ kết quả.",
+    tags:["Bayesian Thinking","Probabilistic Thinking","Hindsight Bias"]
+  },
+  {
+    id:21, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Dao Cạo Occam", en:"Occam's Razor",
+    quote:"Đừng nhân lên các thực thể quá mức cần thiết. — William of Ockham",
+    content:`<b>Occam's Razor</b>: giữa hai giải thích có cùng sức giải thích, hãy chọn cái đơn giản hơn. Không phải vì đơn giản luôn đúng, mà vì giải thích phức tạp có nhiều điểm có thể sai hơn. Triết học Thiền có tương đương: <b>Beginner's Mind (Shoshin)</b> — người mới nhìn thấy nhiều khả năng, chuyên gia nhìn thấy ít. Giữ tâm trí đơn giản, mở, không định kiến.`,
+    example:"Bạn gửi email không được trả lời. Giải thích 1: người đó bận (đơn giản). Giải thích 2: người đó ghét bạn và đang âm mưu gì đó (phức tạp). Occam's Razor: chọn giải thích 1 cho đến khi có bằng chứng trái lại.",
+    tags:["Occam's Razor","Parsimony","Beginner's Mind"]
+  },
+  {
+    id:22, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Tư Duy Hệ Thống", en:"Systems Thinking",
+    quote:"Bạn không thể giải quyết vấn đề với tư duy tạo ra nó. — Einstein",
+    content:`<b>Systems Thinking</b> nhìn thế giới như mạng lưới các yếu tố có liên hệ với nhau, thay vì chuỗi nhân quả tuyến tính. Donella Meadows chỉ ra: mọi hệ thống đều có <b>Feedback Loops</b> (vòng lặp phản hồi) — reinforcing (khuếch đại) hoặc balancing (cân bằng). Can thiệp vào sai điểm của hệ thống thường tạo ra <b>Unintended Consequences</b> — hậu quả không mong muốn. Kinh Dịch có tương đương: mọi cực đoan đều tự đảo ngược.`,
+    example:"Chính phủ trợ cấp xăng để giảm chi phí sinh hoạt (first order effect tốt) → người dùng nhiều xăng hơn → ô nhiễm tăng, quỹ cạn kiệt → cắt trợ cấp đột ngột gây khủng hoảng (unintended consequences).",
+    tags:["Systems Thinking","Feedback Loops","Unintended Consequences"]
+  },
+  {
+    id:23, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Tư Duy Nghịch Đảo", en:"Inversion",
+    quote:"Đảo ngược, luôn đảo ngược. — Carl Jacobi",
+    content:`Nhà toán học Jacobi giải nhiều bài toán khó bằng cách đảo ngược vấn đề. Charlie Munger áp dụng vào cuộc sống: "Tôi muốn biết mình sẽ chết ở đâu, để tránh đến đó." Thay vì hỏi "Làm sao để thành công?", hỏi "Làm sao chắc chắn thất bại?" rồi tránh tất cả những điều đó. Phật giáo có khái niệm tương đương: <b>Vipassana</b> — nhìn thẳng vào bản chất sự vật, không phải qua lăng kính mong muốn.`,
+    example:"Muốn xây dựng teamwork tốt? Đảo ngược: điều gì phá hủy team nhất? (thiếu trust, không rõ ràng về kỳ vọng, thiếu psychological safety). Loại bỏ những điều đó thay vì cố 'thêm' team building.",
+    tags:["Inversion","Backward Thinking","Problem Solving"]
+  },
+  {
+    id:24, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Tảng Băng Nhận Thức", en:"Cognitive Iceberg",
+    quote:"Phần lớn tư duy xảy ra bên dưới ý thức. — Daniel Kahneman",
+    content:`Kahneman phân loại tư duy thành <b>System 1</b> (nhanh, tự động, cảm xúc) và <b>System 2</b> (chậm, logic, cần nỗ lực). Hầu hết quyết định hàng ngày do System 1 thực hiện — và System 1 đầy những <b>Cognitive Biases</b>. Tuy nhiên, nội tâm Thiền định Phật giáo đã nhận ra điều này 2500 năm trước: "<b>Tâm viên ý mã</b>" — tâm như con khỉ, nhảy từ cành này sang cành khác không ngừng.`,
+    example:"Bạn vào siêu thị đói bụng sẽ mua nhiều hơn 30-40% so với khi no. Đây là System 1 (cơn đói) ghi đè System 2 (kế hoạch mua sắm). Giải pháp: không bao giờ mua sắm khi đói.",
+    tags:["System 1 & 2","Cognitive Bias","Dual Process Theory"]
+  },
+  {
+    id:25, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Hiệu Ứng Hào Quang", en:"Halo Effect",
+    quote:"Chúng ta thích người đẹp, tin người đẹp, và bầu cho người đẹp.",
+    content:`<b>Halo Effect</b>: một đặc điểm tích cực (như ngoại hình, giọng nói) làm ta mặc định đánh giá tốt các đặc điểm khác không liên quan. Ngược lại là <b>Horn Effect</b>. Đây là lý do tại sao CEO cao thường được trả lương cao hơn CEO thấp, và ứng viên đẹp có nhiều cơ hội việc làm hơn. Hệ quả thực tế: <b>hãy phân tách đánh giá</b> — đánh giá từng khía cạnh độc lập thay vì để ấn tượng tổng thể chi phối.`,
+    example:"Nghiên cứu cho thấy học sinh có chữ viết đẹp được giáo viên cho điểm cao hơn cho cùng nội dung so với chữ viết xấu. Đây là Halo Effect trong giáo dục.",
+    tags:["Halo Effect","Attribution Error","Cognitive Bias"]
+  },
+  {
+    id:26, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Sự Xác Nhận Thiên Lệch", en:"Confirmation Bias",
+    quote:"Chúng ta không nhìn thế giới như nó là, mà như chúng ta là.",
+    content:`<b>Confirmation Bias</b> là lỗi nhận thức phổ biến nhất: ta tự động tìm kiếm, chú ý, và ghi nhớ thông tin xác nhận niềm tin hiện có, đồng thời bỏ qua hoặc hạ thấp thông tin trái chiều. Dobelli gọi đây là "enemy of wisdom". Giải pháp: <b>Steel-Manning</b> — xây dựng lập luận mạnh nhất có thể cho quan điểm đối lập trước khi phê phán nó. Nhà khoa học giỏi luôn cố bác bỏ giả thuyết của chính mình.`,
+    example:"Nhà đầu tư tin rằng Bitcoin sẽ lên sẽ đọc mọi tin tức bullish và bỏ qua hoặc phủ nhận tin tức bearish — cho đến khi mất quá nhiều tiền.",
+    tags:["Confirmation Bias","Steel-Manning","Epistemic Hygiene"]
+  },
+  {
+    id:27, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Mô Hình Tinh Thần Đa Chiều", en:"Multidisciplinary Mental Models",
+    quote:"Người chỉ có búa sẽ nhìn mọi vấn đề như cái đinh. — Maslow",
+    content:`<b>Law of the Instrument</b> (Maslow): công cụ tư duy bạn có sẽ quyết định bạn nhìn vấn đề như thế nào. Giải pháp là xây dựng <b>Latticework of Mental Models</b> — mạng lưới các khung tư duy từ nhiều lĩnh vực: vật lý (entropy, inertia), sinh học (evolution, adaptation), tâm lý (incentives, anchoring), kinh tế (opportunity cost, comparative advantage). Người đa chiều thấy giải pháp người chuyên môn hẹp không thể thấy.`,
+    example:"Charlie Munger giải thích nhiều hiện tượng xã hội bằng cơ học lượng tử (tính bất định), sinh học tiến hóa (reciprocity), và tâm lý hành vi (incentive salience) — từ nhiều góc độ cùng lúc.",
+    tags:["Mental Models","Latticework","Cross-disciplinary"]
+  },
+  {
+    id:28, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Chỉ Biết Không Đủ — Phải Hành Động", en:"Knowledge-Action Gap",
+    quote:"Biết và không làm thực ra là chưa biết. — Wang Yangming",
+    content:`Triết gia Nho giáo Wang Yangming đề xuất <b>Tri Hành Hợp Nhất</b> — biết và làm là một. Nếu bạn thực sự biết rằng hút thuốc có hại và vẫn hút — bạn chưa thực sự "biết". Tâm lý học gọi khoảng cách giữa kiến thức và hành động là <b>Intention-Action Gap</b>. Implementation Intentions (nếu X xảy ra, tôi sẽ làm Y) là kỹ thuật được chứng minh giúp thu hẹp khoảng cách này.`,
+    example:"Hầu hết người biết họ nên tập thể dục, ngủ đủ giấc, ăn uống lành mạnh. Nhưng ít người làm. Knowledge-Action Gap là vấn đề thực thi, không phải thông tin.",
+    tags:["Knowledge-Action Gap","Implementation Intentions","Behavior Change"]
+  },
+  {
+    id:29, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Nhân Vật Phản Diện Bên Trong", en:"Inner Critic vs Inner Coach",
+    quote:"Bạn là người phê bình nghiêm khắc nhất của chính mình.",
+    content:`Tâm lý học phân tâm học gọi là <b>Superego</b>; Phật giáo gọi là <b>Papañca</b> — sự phức tạp hóa của tâm trí. Giọng nói nội tâm phê phán không chỉ gây tổn thương — nó còn tạo ra <b>Negativity Bias</b> trong tự đánh giá: ta nhớ và khuếch đại lỗi của mình hơn thành công. Kristin Neff nghiên cứu <b>Self-Compassion</b>: đối xử với bản thân như bạn đối xử với người bạn thân trong hoàn cảnh tương tự.`,
+    example:"Bạn trình bày bị vấp vài chỗ. Giọng nội tâm: 'Tôi thật tệ, mọi người nghĩ gì về tôi?' Self-compassion: 'Ai cũng có lúc vấp. Tôi đã cố gắng. Lần sau tôi sẽ chuẩn bị kỹ hơn.'",
+    tags:["Self-Compassion","Negativity Bias","Inner Dialogue"]
+  },
+  {
+    id:30, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Tư Duy Phi Tuyến", en:"Non-Linear Thinking",
+    quote:"Vũ trụ không tuyến tính. Tại sao chúng ta nghĩ cuộc đời lại tuyến tính?",
+    content:`Con người có thiên hướng <b>Linear Projection Bias</b> — dự báo tương lai theo đường thẳng từ quá khứ. Nhưng thực tế là phi tuyến: có <b>Tipping Points</b> (điểm bùng phát — Malcolm Gladwell), <b>Exponential Growth</b> (Albert Einstein gọi lãi kép là kỳ quan thứ 8 của thế giới), và <b>Black Swan Events</b> (Nassim Taleb). Não người không có trực giác tốt về phi tuyến — cần công cụ để bù đắp.`,
+    example:"Người dùng mạng xã hội tăng từ 0 → 1 triệu trong 5 năm (tuyến tính), rồi từ 1 triệu → 1 tỉ trong 3 năm (phi tuyến). Ai dự báo tuyến tính sẽ hoàn toàn sai.",
+    tags:["Non-Linear Thinking","Exponential Growth","Tipping Points"]
+  },
+  {
+    id:31, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Nghịch Lý Thông Tin", en:"Information Paradox",
+    quote:"Thêm thông tin không nhất thiết dẫn đến quyết định tốt hơn. — Dobelli",
+    content:`Rolf Dobelli trong Stop Reading The News lập luận: <b>News là noise</b> — tín hiệu nhiễu, không phải thông tin. 10,000 tin tức/năm không tạo ra 1 hiểu biết có giá trị. <b>Information Overload</b> gây ra <b>Decision Paralysis</b>. Nghiên cứu Schwartz về "Paradox of Choice": quá nhiều lựa chọn làm con người kém hạnh phúc và ít hài lòng hơn với quyết định của họ. Đường dẫn đến minh mẫn đôi khi là bớt thông tin, không thêm.`,
+    example:"Warren Buffett không đọc tin tức tài chính hàng ngày. Ông đọc báo cáo tài chính và suy nghĩ sâu về ít cơ hội hơn. Signal over noise.",
+    tags:["Information Overload","Signal vs Noise","Deliberate Ignorance"]
+  },
+  {
+    id:32, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Tư Duy Từ Nguyên Lý Đầu Tiên", en:"First Principles Thinking",
+    quote:"Đừng lý luận bằng suy luận tương đồng. Hãy lý luận từ nguyên lý nền tảng. — Elon Musk",
+    content:`<b>First Principles Thinking</b>: phá vỡ vấn đề xuống đến sự thật cơ bản nhất, rồi xây dựng lại từ đó. Đối lập với <b>Reasoning by Analogy</b> (lý luận theo tiền lệ) — hầu hết người làm theo người khác làm. Aristotle là người đầu tiên hệ thống hóa phương pháp này. Musk dùng nó để giảm chi phí tên lửa từ $65 triệu xuống $6 triệu bằng cách mua vật liệu thô và tự sản xuất.`,
+    example:"Elon Musk hỏi: Pin điện là gì về mặt vật chất? Carbon, nickel, aluminum, một số polymer. Chi phí nguyên liệu thô trên thị trường là bao nhiêu? $80/kwh. Tại sao ta đang trả $600/kwh? → SpaceX tự sản xuất pin.",
+    tags:["First Principles","Deconstruction","Innovation"]
+  },
+  {
+    id:33, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Siêu Nhận Thức", en:"Metacognition — Thinking About Thinking",
+    quote:"Tôi biết rằng tôi không biết gì. — Socrates",
+    content:`<b>Metacognition</b> — khả năng quan sát quá trình tư duy của chính mình — là đặc điểm phân biệt tư duy bậc cao. John Flavell, người nghiên cứu metacognition, cho rằng đây là yếu tố quan trọng nhất trong học tập hiệu quả. Thiền định là thực hành metacognition có hệ thống: quan sát tâm trí mà không bị cuốn vào nội dung. <b>Thinking about thinking</b> tạo ra khoảng cách cần thiết để thoát khỏi bẫy nhận thức.`,
+    example:"Sau một quyết định tệ, thay vì tự trách, hỏi: 'Tôi đã suy nghĩ như thế nào? Thông tin nào tôi đã bỏ qua? Bias nào đã ảnh hưởng tôi?' — đây là metacognition trong thực hành.",
+    tags:["Metacognition","Self-Regulation","Reflective Practice"]
+  },
+  {
+    id:34, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Ngụy Biện Đánh Giá Cuối", en:"Peak-End Rule",
+    quote:"Chúng ta không nhớ cuộc đời mình — chúng ta nhớ những câu chuyện về cuộc đời.",
+    content:`Kahneman phát hiện <b>Peak-End Rule</b>: ký ức về một trải nghiệm được quyết định bởi cường độ tại đỉnh điểm và cảm giác ở cuối — không phải trung bình toàn bộ. Đây là lý do một kỳ nghỉ tuyệt vời có thể bị hủy hoại bởi chuyến bay về tệ, và một ca phẫu thuật đau đớn được nhớ tốt hơn nếu cuối có chút dịu lại. Ứng dụng: <b>thiết kế những kết thúc mạnh</b> trong trải nghiệm quan trọng.`,
+    example:"Nhà hàng cao cấp thường tặng kẹo hoặc món nhỏ khi ra về. Không phải vì ngon — mà vì End Effect: khoảnh khắc cuối định hình ký ức về toàn bộ bữa ăn.",
+    tags:["Peak-End Rule","Memory","Experience Design"]
+  },
+  {
+    id:35, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Cái Bẫy Của Sự Liên Tưởng", en:"Association Trap",
+    quote:"Một cọng rơm cũng làm lạc hướng con voi.",
+    content:`Não người liên tưởng liên tục — đây là sức mạnh sáng tạo, nhưng cũng là bẫy. <b>Priming Effect</b>: tiếp xúc với một khái niệm kích hoạt các khái niệm liên quan, ảnh hưởng đến hành vi mà ta không nhận ra. Kahneman thử nghiệm: người trả lời câu hỏi gần máy xịt nước hoa (liên tưởng sạch sẽ) trả lời đạo đức hơn người trong phòng bình thường. <b>Environment Design</b>: thiết kế môi trường xung quanh để kích hoạt những liên tưởng mà bạn muốn.`,
+    example:"Nhà bếp gọn gàng, thức ăn lành mạnh để ở tầm mắt → ăn uống lành mạnh hơn. Đặt sách muốn đọc trên bàn ngủ → đọc nhiều hơn. Environment as cue.",
+    tags:["Priming Effect","Environment Design","Behavioral Nudge"]
+  },
+  {
+    id:36, cat:"tu-duy", catLabel:"💡 Tư Duy",
+    vi:"Khiêm Tốn Tri Thức", en:"Epistemic Humility",
+    quote:"Thước đo trí tuệ là khả năng chứa đựng hai ý kiến đối lập cùng lúc. — F. Scott Fitzgerald",
+    content:`<b>Epistemic Humility</b> — khiêm tốn về giới hạn của kiến thức — là đức hạnh tri thức quan trọng nhất. Philip Tetlock nghiên cứu dự báo cho thấy: <b>Foxes</b> (người biết nhiều thứ nhỏ, sẵn sàng thay đổi quan điểm) dự báo tốt hơn nhiều so với <b>Hedgehogs</b> (người biết một thứ lớn và nhất quán). Phật giáo gọi là <b>Không Kiến (Śūnyatā)</b> — sự trống rỗng của tâm, sẵn sàng đón nhận mọi khả năng.`,
+    example:"Tiến sĩ y khoa nói 'Tôi không biết, cần tham khảo thêm' thực ra là dấu hiệu chuyên môn cao, không phải yếu kém. Người tự tin 100% là người chưa hiểu đủ độ sâu của vấn đề.",
+    tags:["Epistemic Humility","Foxes vs Hedgehogs","Intellectual Honesty"]
+  },
+
+  // === QUYẾT ĐỊNH ===
+  {
+    id:37, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Chi Phí Cơ Hội", en:"Opportunity Cost",
+    quote:"Mọi lựa chọn đều là từ chối một thứ khác.",
+    content:`<b>Opportunity Cost</b> — khái niệm nền tảng của kinh tế học: chi phí thực sự của bất kỳ quyết định nào không chỉ là tiền bỏ ra, mà còn là giá trị tốt nhất của lựa chọn bị bỏ qua. Khi bạn xem Netflix 2 giờ, chi phí thực không phải $0 — mà là những gì bạn có thể làm trong 2 giờ đó. Triết học Phật giáo tương đương: <b>Mindful Choice</b> — mỗi lựa chọn là sự khép lại các khả năng khác.`,
+    example:"Mua nhà bằng tiền mặt 3 tỷ đồng. Opportunity cost: lợi nhuận từ 3 tỷ đó nếu đầu tư (VD: 10%/năm = 300 triệu/năm). Đây mới là chi phí thực của quyết định.",
+    tags:["Opportunity Cost","Trade-offs","Economic Thinking"]
+  },
+  {
+    id:38, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Chi Phí Chìm Là Cái Bẫy", en:"Sunk Cost Fallacy",
+    quote:"Đừng ném tiền tốt vào tiền xấu.",
+    content:`<b>Sunk Cost Fallacy</b>: tiếp tục đầu tư vào dự án tệ vì đã đầu tư quá nhiều, dù logic rõ ràng là nên dừng. Đây là hậu quả của <b>Loss Aversion</b> (Kahneman/Tversky): đau khổ vì mất $100 mạnh gấp đôi so với niềm vui được $100. Người Nhật có khái niệm <b>Shokunin</b> — người thợ thủ công biết khi nào cần vứt bỏ tác phẩm không đạt yêu cầu và bắt đầu lại. Đây là dũng cảm, không phải thất bại.`,
+    example:"Bộ phim đã xem được 1 tiếng, rất chán. Bạn có tiếp tục xem vì 'đã mất 1 tiếng rồi'? Đây là Sunk Cost Fallacy. 1 tiếng đó đã mất — câu hỏi là: 1 tiếng tiếp theo có đáng không?",
+    tags:["Sunk Cost Fallacy","Loss Aversion","Decision Quality"]
+  },
+  {
+    id:39, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Nguyên Tắc 10/10/10", en:"10/10/10 Rule",
+    quote:"Hỏi bản thân: 10 phút nữa, 10 tháng nữa, 10 năm nữa bạn sẽ cảm thấy thế nào?",
+    content:`Suzy Welch đề xuất <b>10/10/10 Rule</b> như công cụ ra quyết định vượt qua cảm xúc nhất thời. Triết học Stoic tương đương: <b>View from Above</b> — hãy tưởng tượng nhìn xuống cuộc đời mình từ trên cao, sau 10 năm. Quyết định quan trọng đến mức nào? Marcus Aurelius thực hành điều này hàng ngày trong Meditations để giảm phản ứng cảm xúc ngắn hạn.`,
+    example:"Bạn muốn phản bác sếp trong cuộc họp. 10 phút: thỏa mãn. 10 tháng: có thể gây rạn nứt mối quan hệ. 10 năm: gần như không quan trọng. → Cân nhắc kỹ hơn.",
+    tags:["10/10/10 Rule","Temporal Discounting","Stoic View"]
+  },
+  {
+    id:40, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Quyết Định Không Thể Đảo Ngược", en:"One-Way vs Two-Way Doors",
+    quote:"Tốc độ là quan trọng với cửa hai chiều. Cẩn thận là quan trọng với cửa một chiều. — Jeff Bezos",
+    content:`Bezos phân loại quyết định thành <b>Type 1</b> (one-way door — không thể đảo ngược) và <b>Type 2</b> (two-way door — có thể đảo ngược). Lỗi phổ biến của tổ chức lớn: xử lý quyết định Type 2 như Type 1, dẫn đến chậm chạp và thiếu thử nghiệm. Lỗi của cá nhân thường ngược lại: xử lý Type 1 (kết hôn, có con, nhảy việc lớn) quá vội vàng như Type 2.`,
+    example:"Thử một nhà hàng mới (Type 2): quyết định nhanh, worst case là bữa ăn không ngon. Đầu tư toàn bộ tiết kiệm vào startup (Type 1): cần nhiều due diligence hơn nhiều.",
+    tags:["One-Way Door","Reversibility","Decision Framework"]
+  },
+  {
+    id:41, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Quy Tắc 40-70", en:"Colin Powell's 40-70 Rule",
+    quote:"Đừng quyết định với dưới 40% thông tin. Đừng chờ đến 70%.",
+    content:`Colin Powell: ra quyết định với 40-70% thông tin cần thiết là optimal. Dưới 40%: quá liều lĩnh. Trên 70%: mất cơ hội vì chờ quá lâu. Điều này phản ánh <b>Good Enough Principle</b> trong lý thuyết ra quyết định. Triết học Đạo gia tương đương: <b>Trực giác (Zhi)</b> — loại trí tuệ phi ngôn ngữ, đến từ kinh nghiệm được nạp sâu. Đừng chỉ đợi số liệu — đôi khi trực giác là dữ liệu quan trọng nhất.`,
+    example:"Startup founder không nên chờ thị trường 'hoàn toàn rõ ràng' mới launch — khi đó đã muộn. Nhưng launch với 0 feedback cũng là sai. Sweet spot: 40-70% clarity.",
+    tags:["Decision Making","Good Enough","Satisficing"]
+  },
+  {
+    id:42, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Phân Tích Trường Hợp Xấu Nhất", en:"Worst-Case Analysis — Premeditatio Malorum",
+    quote:"Hãy tưởng tượng điều tệ nhất. Nếu không chết được, thì đáng để thử. — Seneca",
+    content:`Stoics thực hành <b>Premeditatio Malorum</b> — suy nghĩ trước về điều tệ nhất có thể xảy ra. Không phải để lo âu, mà để: (1) nhận ra điều tệ nhất thường không quá tệ như sợ hãi, (2) chuẩn bị kế hoạch dự phòng. Tim Ferriss gọi là <b>Fear Setting</b> — định nghĩa nỗi sợ thay vì xác định mục tiêu. Khi nỗi sợ được nhìn rõ, nó mất phần lớn quyền lực.`,
+    example:"Sợ nghỉ việc để theo đuổi đam mê? Tệ nhất: thất bại, hết tiền trong 1 năm. Rồi sao? Tìm việc lại — kỹ năng vẫn còn đó. Thực sự không thể chịu được không? Khi phân tích kỹ, rủi ro thường nhỏ hơn nhiều so với tưởng.",
+    tags:["Premeditatio Malorum","Fear Setting","Risk Assessment"]
+  },
+  {
+    id:43, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Vấn Đề Của Nhiều Lựa Chọn", en:"Paradox of Choice",
+    quote:"Tự do lựa chọn không đảm bảo tự do khỏi sự hối tiếc.",
+    content:`Barry Schwartz trong <b>Paradox of Choice</b>: khi lựa chọn tăng lên, hạnh phúc giảm đi vì: (1) <b>Paralysis by Analysis</b> — khó quyết định hơn, (2) <b>Opportunity Cost</b> lớn hơn khi từ chối nhiều lựa chọn khác, (3) kỳ vọng cao hơn. Hậu quả là luôn có cảm giác "có thể đã chọn tốt hơn". <b>Satisficing</b> (Herbert Simon) — chọn thứ "đủ tốt" — thường hạnh phúc hơn <b>Maximizing</b> (luôn tìm thứ tốt nhất).`,
+    example:"Siêu thị Mỹ có 200 loại salad dressing. Siêu thị Trader Joe's chọn cách giới hạn lựa chọn — và khách hàng hài lòng hơn. Less is more trong thiết kế lựa chọn.",
+    tags:["Paradox of Choice","Satisficing","Decision Fatigue"]
+  },
+  {
+    id:44, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Sai Lầm Của Nhân Quả Giả", en:"Correlation vs Causation",
+    quote:"Hai thứ xảy ra cùng nhau không có nghĩa là thứ này gây ra thứ kia.",
+    content:`<b>Correlation ≠ Causation</b> là một trong những lỗi tư duy phổ biến và tốn kém nhất. Ví dụ nổi tiếng: bán kem và tỷ lệ chết đuối tương quan cao (cùng tăng vào mùa hè) — nhưng kem không gây chết đuối. Cả hai đều do <b>Confounding Variable</b> (mùa hè nóng). Trong kinh doanh, hàng ngàn quyết định sai được đưa ra dựa trên tương quan quan sát được mà thiếu kiểm tra nhân quả.`,
+    example:"Công ty nhận thấy nhân viên đội mũ đỏ làm tốt hơn → mua mũ đỏ cho cả công ty. Thực ra, nhân viên đó tự tin hơn (biến ẩn) → cả tự tin lẫn đội mũ đỏ là kết quả, không phải nguyên nhân.",
+    tags:["Causation vs Correlation","Confounding Variables","Statistical Thinking"]
+  },
+  {
+    id:45, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Bẫy Neo Giá", en:"Anchoring Effect",
+    quote:"Số đầu tiên nghe được trở thành điểm tham chiếu cho mọi thứ sau đó.",
+    content:`<b>Anchoring Effect</b>: não người sử dụng thông tin đầu tiên nhận được như điểm neo (anchor) và điều chỉnh không đủ xa so với nó. Trong đàm phán, người ra giá trước tạo ra anchor mạnh. Trong mua sắm, giá gốc (thường là giả tạo) tạo ra anchor để giảm giá trông hấp dẫn. Triết học Thiền gọi là <b>Beginner's Mind</b> — tiếp cận mỗi tình huống không có anchor từ kinh nghiệm cũ.`,
+    example:"Bán xe: chủ xe yêu cầu 500 triệu. Dù bạn biết giá thị trường 400 triệu, bạn vẫn bị neo vào 500 triệu và cuối cùng trả 450 triệu — cao hơn nên trả. Giải pháp: nghiên cứu giá trước khi nghe đề nghị.",
+    tags:["Anchoring Effect","Negotiation","Reference Point"]
+  },
+  {
+    id:46, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Kiến Trúc Lựa Chọn", en:"Choice Architecture",
+    quote:"Cách lựa chọn được trình bày ảnh hưởng đến lựa chọn nhiều hơn nội dung của nó.",
+    content:`Richard Thaler và Cass Sunstein trong <b>Nudge</b>: thiết kế môi trường quyết định (choice architecture) có thể dẫn dắt hành vi mà không cần cưỡng chế. <b>Default Effect</b>: con người có xu hướng giữ nguyên default (status quo). Ứng dụng: đặt thực phẩm lành mạnh ngang tầm mắt, đặt tiết kiệm hưu trí là opt-out thay vì opt-in. Đây là <b>Libertarian Paternalism</b> — tự do chọn, nhưng default được thiết kế để tốt cho bạn.`,
+    example:"Các nước có chương trình hiến tạng opt-out (mặc định là hiến, phải chủ động từ chối) có tỷ lệ hiến tạng 90%+. Nước opt-in chỉ đạt 10-20%. Cùng chính sách, khác thiết kế default.",
+    tags:["Choice Architecture","Default Effect","Behavioral Economics"]
+  },
+  {
+    id:47, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Phán Đoán Nhóm Là Nguy Hiểm", en:"Groupthink",
+    quote:"Khi tất cả đều đồng ý, không ai đang suy nghĩ.",
+    content:`<b>Groupthink</b> (Irving Janis): khi nhóm đặt sự hòa hợp lên trên suy nghĩ phê phán, dẫn đến quyết định tệ. Triệu chứng: ảo tưởng bất khả xâm phạm, tự kiểm duyệt, áp lực đối với người không đồng ý. Giải pháp: <b>Devil's Advocate</b> (người chủ động phản bác), <b>Red Team</b> (nhóm chuyên tìm lỗi). Nho giáo có khái niệm <b>Gián Quan</b> — quan chức dũng cảm phản biện vua — là đức hạnh, không phải tội lỗi.`,
+    example:"Thảm họa Challenger: NASA có bằng chứng về vấn đề với O-rings, nhưng áp lực lịch trình và văn hóa groupthink khiến quyết định phóng tên lửa trong thời tiết lạnh — hậu quả là tai họa.",
+    tags:["Groupthink","Devil's Advocate","Psychological Safety"]
+  },
+  {
+    id:48, cat:"quyet-dinh", catLabel:"⚖️ Quyết Định",
+    vi:"Chiến Lược 'Giết Chết Dự Án'", en:"Pre-Mortem Analysis",
+    quote:"Hãy tưởng tượng dự án đã thất bại. Tại sao?",
+    content:`Gary Klein đề xuất <b>Pre-Mortem</b>: trước khi bắt đầu dự án, hãy giả định nó đã thất bại thảm hại sau 1 năm. Tại sao nó thất bại? Phương pháp này phá vỡ <b>Planning Fallacy</b> (chúng ta luôn lạc quan thái quá về kế hoạch) và <b>Overconfidence Bias</b>. Đây là <b>Inversion</b> ứng dụng vào quản lý dự án. Nhật Bản có thực hành tương đương: <b>Nemawashi</b> — tham vấn rộng rãi trước khi quyết định để tìm ra tất cả vấn đề tiềm tàng.`,
+    example:"Google và Amazon dùng Pre-Mortem cho mọi dự án lớn. Không phải để bi quan, mà để tìm ra điểm yếu khi còn có thể sửa — không phải sau khi đã thất bại.",
+    tags:["Pre-Mortem","Planning Fallacy","Prospective Hindsight"]
+  },
+
+  // === HÀNH ĐỘNG ===
+  {
+    id:49, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Hành Động Nhỏ, Thay Đổi Lớn", en:"Small Actions, Big Change",
+    quote:"Đường đi nghìn dặm bắt đầu từ một bước chân. — Lão Tử",
+    content:`<b>Compound Effect</b> (Darren Hardy): những quyết định nhỏ, tưởng như tầm thường, cộng hưởng theo thời gian tạo ra kết quả khổng lồ. James Clear: <b>1% better every day</b> — cải thiện 1%/ngày → sau 1 năm bạn tốt hơn 37 lần. Ngược lại, tệ hơn 1%/ngày → sau 1 năm chỉ còn 3% năng lực. Phật giáo nói: "Mưa dầm thấm đất" — không phải một cơn mưa lớn thay đổi đất mà là sự nhất quán.`,
+    example:"Đọc 10 trang mỗi ngày = 3,650 trang/năm ≈ 12 cuốn sách. Không ai có thể đọc 12 cuốn trong 1 ngày, nhưng mọi người đều có thể đọc 10 trang mỗi ngày. Consistency beats intensity.",
+    tags:["Compound Effect","Consistency","Atomic Habits"]
+  },
+  {
+    id:50, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Nguyên Tắc Pareto", en:"Pareto Principle — 80/20 Rule",
+    quote:"20% nguyên nhân tạo ra 80% kết quả.",
+    content:`Vilfredo Pareto phát hiện 20% dân số Ý sở hữu 80% đất đai — và con số này xuất hiện khắp nơi trong tự nhiên và kinh tế. <b>Pareto Principle</b>: 20% khách hàng tạo ra 80% doanh thu; 20% công việc tạo ra 80% kết quả; 20% mối quan hệ tạo ra 80% giá trị. Hàm ý: tìm và tập trung vào 20% quan trọng nhất, dũng cảm giảm thiểu 80% còn lại. Kết hợp với <b>Essentialism</b> (Greg McKeown): không phải làm nhiều hơn, mà làm đúng hơn.`,
+    example:"Tim Ferriss trong The 4-Hour Workweek: anh loại bỏ 80% khách hàng (những người tạo ra 80% rắc rối nhưng chỉ đóng góp 20% doanh thu) và tập trung vào 20% khách hàng tốt nhất — doanh thu tăng, stress giảm.",
+    tags:["Pareto Principle","Essentialism","Leverage"]
+  },
+  {
+    id:51, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Hiệu Ứng Cánh Bướm Của Việc Bắt Đầu", en:"Starting Effect — Zeigarnik Effect",
+    quote:"Bắt đầu là khó khăn nhất. Một khi bắt đầu, quán tính sẽ mang bạn đi.",
+    content:`<b>Zeigarnik Effect</b>: não người ghi nhớ tốt hơn các nhiệm vụ chưa hoàn thành. Khi bạn bắt đầu một việc, não mở "vòng lặp" nhận thức và tự nhiên muốn đóng nó lại. Đây là lý do tại sao chỉ cần bắt đầu viết, chỉ cần mang giày chạy ra, chỉ cần mở file — thường đủ để vượt qua inertia. Newton's Law áp dụng vào tâm lý: <b>vật đang chuyển động có xu hướng tiếp tục chuyển động</b>.`,
+    example:"Hemingway có quy tắc: luôn dừng viết khi đang ở giữa câu tốt — không phải kết thúc chương. Ngày hôm sau, não đã nhớ 'vòng lặp' đang mở và dễ dàng tiếp tục hơn nhiều.",
+    tags:["Zeigarnik Effect","Starting","Behavioral Inertia"]
+  },
+  {
+    id:52, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Tối Ưu Hóa Ngược", en:"Optimization via Subtraction",
+    quote:"Sự hoàn hảo đến từ việc không còn gì để bỏ đi.",
+    content:`Engineers biết <b>Removing parts is easier than adding</b>. Lean Manufacturing của Toyota dựa trên loại bỏ <b>Muda</b> (lãng phí) — không thêm nguồn lực, mà loại bỏ những gì không tạo giá trị. Triết học Thiền Đạo học về <b>Wu Wei</b> (Vô Vi) — hành động theo cách tự nhiên, không cưỡng ép. Đôi khi không làm là hành động khôn ngoan nhất. Negative Space — không gian trống — trong thiết kế tạo ra ý nghĩa.`,
+    example:"Steve Jobs xóa bỏ 70% sản phẩm của Apple khi trở lại năm 1997. Kết quả: công ty tập trung được cứu khỏi phá sản. Subtraction as strategy.",
+    tags:["Subtraction","Minimalism","Wu Wei"]
+  },
+  {
+    id:53, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Thói Quen Của Người Xuất Sắc", en:"Deliberate Practice",
+    quote:"Muốn giỏi, hãy tập những gì bạn tệ nhất.",
+    content:`Anders Ericsson nghiên cứu chuyên gia ở mọi lĩnh vực và tìm ra: không phải <b>talent bẩm sinh</b> mà là <b>Deliberate Practice</b> (luyện tập có chủ đích) tạo nên chuyên gia. Deliberate Practice khác với luyện tập thông thường ở 4 yếu tố: (1) mục tiêu cụ thể, (2) ngay ngoài comfort zone, (3) phản hồi tức thì, (4) lặp lại. Triết học Nho giáo gọi là <b>Tu Thân</b> — liên tục tu dưỡng bản thân qua hành động có ý thức.`,
+    example:"Mozart thường được cite như thiên tài bẩm sinh — nhưng bố ông là giáo viên âm nhạc, ông được luyện tập có chủ đích từ 3 tuổi. Đến 6 tuổi ông đã có 3,500 giờ luyện tập. 10,000 giờ Deliberate Practice, không phải 10,000 giờ thông thường.",
+    tags:["Deliberate Practice","Expertise","10,000 Hours"]
+  },
+  {
+    id:54, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Quy Tắc Hai Phút", en:"Two-Minute Rule",
+    quote:"Nếu mất dưới 2 phút, làm ngay bây giờ.",
+    content:`David Allen trong <b>Getting Things Done</b>: nếu một task mất ít hơn 2 phút để hoàn thành, làm ngay — chi phí để theo dõi và lên lịch nó lớn hơn chi phí làm ngay. James Clear mở rộng: nếu muốn bắt đầu thói quen mới, bắt đầu bằng phiên bản 2 phút của nó: "Đọc 30 phút" → "Đọc 1 trang". Mục tiêu là <b>thắng vạch xuất phát</b>, không phải finish line.`,
+    example:"Muốn tập gym? Thói quen 2 phút: mặc đồ thể thao. Không cần cam kết tập. Chỉ mặc đồ. Phần lớn thời gian, khi đã mặc đồ, bạn sẽ tập. Inertia bị phá vỡ.",
+    tags:["Two-Minute Rule","Starting","Habit Stacking"]
+  },
+  {
+    id:55, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Hậu Quả Của Việc Không Quyết Định", en:"Cost of Indecision",
+    quote:"Không quyết định cũng là một quyết định.",
+    content:`<b>Decision Paralysis</b> có chi phí thực sự: cơ hội trôi qua, năng lượng bị tiêu hao bởi lo âu, và tình trạng không chắc chắn kéo dài thường tệ hơn kết quả xấu của quyết định cụ thể. Tâm lý học gọi là <b>Status Quo Bias</b>: con người có xu hướng không hành động vì cảm giác "không làm gì là an toàn hơn". Nhưng trong thế giới đang thay đổi nhanh, không hành động thường là rủi ro lớn nhất.`,
+    example:"Công ty Kodak biết về kỹ thuật số từ đầu những năm 1970. Quyết định không quyết định — giữ nguyên model cũ — cuối cùng dẫn đến phá sản 2012. Indecision as a decision.",
+    tags:["Decision Paralysis","Status Quo Bias","Opportunity Cost"]
+  },
+  {
+    id:56, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Nguyên Tắc Ít Hơn Là Nhiều Hơn", en:"Less is More",
+    quote:"Làm ít, nhưng làm đúng.",
+    content:`Gary Keller trong <b>The ONE Thing</b>: mọi thứ thành công trong cuộc đời đều đến từ việc thu hẹp sự tập trung xuống một điều quan trọng nhất. Multi-tasking là huyền thoại — não người không thực sự làm nhiều việc cùng lúc mà chuyển đổi nhanh giữa chúng, gây ra <b>Switching Cost</b>. Thiền Đạo gia: <b>Đại âm hi thanh, đại tượng vô hình</b> — âm lớn nhất là vô thanh, hình ảnh lớn nhất là vô hình — sức mạnh thực sự thường ở chỗ trống.`,
+    example:"Nghiên cứu của Gloria Mark, UCI: mỗi lần bị gián đoạn khi đang tập trung, mất trung bình 23 phút để lấy lại sự tập trung đầy đủ. 10 lần gián đoạn = 230 phút lãng phí mỗi ngày.",
+    tags:["Focus","Single-tasking","Switching Cost"]
+  },
+  {
+    id:57, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Phản Ứng Không Phải Phản Xạ", en:"Response vs Reaction",
+    quote:"Giữa kích thích và phản ứng là một khoảng không gian. Trong khoảng không gian đó nằm tự do của chúng ta. — Viktor Frankl",
+    content:`Viktor Frankl, sống sót qua Holocaust, phát hiện ra: dù mất tất cả, con người vẫn giữ được <b>một tự do cuối cùng</b> — lựa chọn thái độ của mình. <b>Stimulus → Space → Response</b> (thay vì Stimulus → Reflex → Reaction). Thực hành thiền định mở rộng "khoảng không gian" này — tạo ra khả năng phản ứng có ý thức thay vì phản xạ tự động. Đây là nền tảng của <b>Emotional Intelligence</b>.`,
+    example:"Sếp phê bình bạn trong cuộc họp. Phản xạ: phòng thủ, bào chữa ngay lập tức. Phản ứng có ý thức: hít thở, gật đầu, hỏi 'Anh có thể nói rõ hơn về phần nào không?' — khoảng không gian đó là tự do.",
+    tags:["Response vs Reaction","Emotional Intelligence","Viktor Frankl"]
+  },
+  {
+    id:58, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Nỗ Lực Không Hiệu Quả", en:"Hustle Fallacy",
+    quote:"Làm việc chăm chỉ không đủ — phải làm đúng việc.",
+    content:`Văn hóa <b>Hustle</b> ca ngợi sự bận rộn như một đức hạnh. Nhưng <b>Busyness ≠ Productivity</b>. Cal Newport phân biệt: <b>Shallow Work</b> (công việc bề mặt, có thể ngắt quãng) và <b>Deep Work</b> (công việc nhận thức sâu, đòi hỏi tập trung liên tục không gián đoạn). Đại đa số "bận rộn" là shallow work. Giá trị thực sự được tạo ra trong deep work — và ngày càng hiếm, do đó ngày càng có giá.`,
+    example:"Một nhà nghiên cứu làm 6 giờ deep work / ngày tạo ra nhiều giá trị hơn người bận 12 giờ với email, cuộc họp, và đa nhiệm. Knowledge economy rewards depth, not hours.",
+    tags:["Deep Work","Hustle Fallacy","Cognitive Focus"]
+  },
+  {
+    id:59, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Tốc Độ Của Sự Tin Tưởng", en:"Speed of Trust",
+    quote:"Khi trust tăng, tốc độ tăng và chi phí giảm.",
+    content:`Stephen Covey Jr. trong <b>Speed of Trust</b>: trust là variable kinh tế có thể đo được. Khi trust thấp: mọi thứ diễn ra chậm (xác minh, kiểm tra, giám sát) và tốn kém (hợp đồng phức tạp, kiểm soát). Khi trust cao: giao tiếp nhanh, quyết định nhanh, thực hiện nhanh. Nho giáo đặt <b>Tín</b> (trung thực, giữ lời) là một trong Ngũ Thường — không phải vì đạo đức mà vì hiệu quả xã hội.`,
+    example:"Warren Buffett hoàn tất thỏa thuận mua công ty tỷ đô qua bắt tay trong 30 phút. Người bán biết lời hứa của ông có giá trị. Lawyer fees và due diligence tiết kiệm hàng triệu dollar.",
+    tags:["Trust","Social Capital","Integrity"]
+  },
+  {
+    id:60, cat:"hanh-dong", catLabel:"🔥 Hành Động",
+    vi:"Nguyên Lý Người Khổng Lồ Trên Vai", en:"Standing on Shoulders of Giants",
+    quote:"Tôi thấy xa hơn vì tôi đứng trên vai người khổng lồ. — Newton",
+    content:`<b>Cumulative Knowledge</b>: mỗi thế hệ xây dựng trên nền tảng của thế hệ trước. Thay vì phát minh lại bánh xe, <b>học từ người khác</b> là chiến lược sinh tồn và tiến bộ thông minh nhất. Mental model: <b>Reading as time travel</b> — đọc sách là trò chuyện trực tiếp với những bộ não vĩ đại nhất trong lịch sử. Một cuốn sách tốt là kết tinh kinh nghiệm cả đời của ai đó trong vài giờ đọc của bạn.`,
+    example:"Munger nói: 'Tôi không có kiến thức nguyên bản. Tôi chỉ đọc nhiều hơn người thường.' Ông tích lũy qua đọc sách đa ngành — đây là nguồn gốc của Latticework of Mental Models.",
+    tags:["Cumulative Knowledge","Learning","Reading"]
+  },
+
+  // === TRIẾT HỌC ===
+  {
+    id:61, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Lửa Heraclitus — Mọi Thứ Đang Chảy", en:"Panta Rhei — Everything Flows",
+    quote:"Ta không thể bước vào cùng một dòng sông hai lần, vì nước mới luôn chảy qua. — Heraclitus",
+    content:`Heraclitus, triết gia Tiền Socratic, dạy <b>Panta Rhei</b> — mọi thứ đang trong trạng thái chuyển động liên tục. Lửa là biểu tượng của ông: luôn cháy, luôn thay đổi, nhưng vẫn là lửa. Đây là nền tảng của tư duy <b>Process Philosophy</b> — thế giới không phải tập hợp các vật thể cố định mà là mạng lưới các quá trình tương tác. Triết học Phật giáo song hành: <b>Vô Thường (Anicca)</b> là đặc tính bản chất của mọi hiện tượng.`,
+    example:"Công ty bạn hôm nay không phải công ty của 10 năm trước: nhân viên khác, sản phẩm khác, văn hóa khác. Gắn bó vào 'cách chúng tôi vẫn làm' là chống lại bản chất của thực tế.",
+    tags:["Process Philosophy","Change","Impermanence"]
+  },
+  {
+    id:62, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Ý Chí Tự Do Và Trách Nhiệm", en:"Free Will and Responsibility",
+    quote:"Dù số phận có thế nào, thái độ là của tôi.",
+    content:`Cuộc tranh luận về <b>Free Will</b> kéo dài hàng thế kỷ. Quan điểm thực dụng: dù free will có hay không, sống <b>như thể</b> bạn có free will là optimal. Vì: (1) tạo ra agency — cảm giác kiểm soát, (2) thúc đẩy trách nhiệm cá nhân, (3) dẫn đến kết quả tốt hơn. Sartre: <b>chúng ta bị kết án phải tự do</b> — không thể tránh khỏi việc lựa chọn, kể cả không làm gì. Hệ quả: mọi trạng thái trong cuộc đời đều là kết quả của một chuỗi lựa chọn, trực tiếp hoặc gián tiếp.`,
+    example:"Người nghiện rượu có thể biện hộ 'tôi không kiểm soát được'. Nhưng từ góc độ trách nhiệm: họ đã lựa chọn lần đầu tiên, lần thứ hai... và mỗi lần từ chối điều trị. Responsibility không cần free will thuần túy.",
+    tags:["Free Will","Responsibility","Existentialism"]
+  },
+  {
+    id:63, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Đức Hạnh Như Mục Tiêu Tối Cao", en:"Virtue as the Highest Goal — Arete",
+    quote:"Hạnh phúc là hoạt động của linh hồn phù hợp với đức hạnh. — Aristotle",
+    content:`Aristotle đặt <b>Eudaimonia</b> (flourishing — phồn thịnh toàn diện) là mục tiêu tối cao của cuộc đời — không phải khoái lạc hay tránh đau khổ. Eudaimonia đạt được qua thực hành <b>Arete</b> (đức hạnh, xuất sắc). Confucius song hành: <b>Quân Tử</b> — người quân tử — không phải người hoàn hảo mà là người không ngừng phấn đấu trở nên tốt hơn. Cả hai hệ thống đặt <b>phát triển nhân cách</b> là ý nghĩa của cuộc sống.`,
+    example:"Người ăn ngon (hedonism) và người thành đạt (achievement) chưa chắc eudaimonic. Người dạy học vì yêu nghề, người nghệ sĩ tạo ra vì tình yêu nghệ thuật — gần với eudaimonia hơn.",
+    tags:["Eudaimonia","Virtue Ethics","Flourishing"]
+  },
+  {
+    id:64, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Ý Nghĩa Là Tự Tạo Ra", en:"Meaning as Self-Created",
+    quote:"Cuộc đời không có nghĩa mặc định — đó là trách nhiệm và đặc quyền của bạn. — Sartre",
+    content:`Chủ nghĩa hiện sinh (Sartre, Camus, Heidegger): cuộc đời không có <b>ý nghĩa tiên thiên</b> — ý nghĩa được tạo ra qua lựa chọn và hành động. Camus gọi đây là <b>Absurdism</b>: sự đối lập giữa mong muốn ý nghĩa của con người và sự im lặng vô tâm của vũ trụ. Phản ứng tốt nhất: <b>phản loạn</b> — tạo ra ý nghĩa dù biết nó không "có sẵn". Viktor Frankl: ngay cả trong khổ đau, con người tìm thấy ý nghĩa.`,
+    example:"Camus viết về Sisyphus — người bị kết án lăn đá lên đồi mãi mãi. Camus kết luận: 'ta phải tưởng tượng Sisyphus hạnh phúc' — vì ông tạo ra ý nghĩa trong chính hành động vô nghĩa đó.",
+    tags:["Existentialism","Meaning-Making","Absurdism"]
+  },
+  {
+    id:65, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Vòng Tròn Vàng — Tại Sao Là Động Lực", en:"Golden Circle — Start with Why",
+    quote:"Người biết họ làm gì. Ít người biết tại sao họ làm.",
+    content:`Simon Sinek quan sát: <b>Golden Circle</b> — Why (tại sao) → How (như thế nào) → What (cái gì). Phần lớn tổ chức và cá nhân bắt đầu từ What. Những người truyền cảm hứng — Apple, MLK, Wright Brothers — bắt đầu từ Why. Triết học tương đương: Aristotle phân biệt <b>Causa Finalis</b> (mục đích cuối cùng — Why) và Causa Efficiens (nguyên nhân hiệu quả — How). Khi Why rõ ràng, How và What tự nhiên theo sau.`,
+    example:"Apple không nói 'Chúng tôi làm máy tính tốt.' Apple nói 'Chúng tôi tin vào việc thách thức hiện trạng. Chúng tôi muốn con người có công cụ tư duy.' Máy tính chỉ là How và What.",
+    tags:["Golden Circle","Purpose","Intrinsic Motivation"]
+  },
+  {
+    id:66, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Nhân Tính Phổ Quát", en:"Universal Human Nature",
+    quote:"Không có gì con người là xa lạ với tôi. — Terence",
+    content:`Khái niệm <b>Common Humanity</b> — dù khác biệt văn hóa, địa lý, lịch sử, tất cả con người đều chia sẻ những trải nghiệm cơ bản: đau khổ, tình yêu, mất mát, khát vọng. Triết học Nho giáo: <b>Nhân</b> — lòng nhân ái — bắt đầu từ nhận ra người khác cũng giống mình. Kant: <b>Categorical Imperative</b> — hành động theo nguyên tắc mà bạn muốn trở thành luật phổ quát. Cả hai đều dựa trên nhận thức nhân tính chia sẻ.`,
+    example:"Marcus Aurelius, hoàng đế La Mã, viết trong Meditations: 'Mỗi sáng tôi nhắc mình rằng tôi sẽ gặp những người phiền nhiễu, ích kỷ, tàn nhẫn. Nhưng họ cũng không biết điều tốt xấu — hãy kiên nhẫn.'",
+    tags:["Common Humanity","Empathy","Stoic Ethics"]
+  },
+  {
+    id:67, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Biện Chứng Pháp — Mâu Thuẫn Tạo Ra Tiến Bộ", en:"Dialectics — Thesis, Antithesis, Synthesis",
+    quote:"Mâu thuẫn là động cơ của mọi tiến bộ. — Hegel",
+    content:`Hegel phát triển <b>Dialectic</b>: Thesis (luận điểm) → Antithesis (phản luận điểm) → Synthesis (tổng hợp cao hơn). Mâu thuẫn không phải là thất bại — là động lực của sự tiến hóa ý tưởng. Marx áp dụng vào lịch sử xã hội. Nietzsche áp dụng vào cá nhân. Kinh Dịch Trung Hoa có tương đương: <b>Âm-Dương</b> — hai lực đối lập tạo ra sự cân bằng động và tiến hóa.`,
+    example:"Khoa học tiến bộ qua dialectic: Paradigm hiện có (Thesis) → Anomalies bất khả giải thích (Antithesis) → Scientific Revolution tạo Paradigm mới (Synthesis). Thomas Kuhn mô tả điều này.",
+    tags:["Dialectics","Synthesis","Yin-Yang"]
+  },
+  {
+    id:68, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Nguyên Lý Vàng Của Đạo Đức", en:"Golden Rule",
+    quote:"Hãy đối xử với người khác như bạn muốn được đối xử.",
+    content:`<b>Golden Rule</b> xuất hiện độc lập trong mọi nền văn minh: Khổng Tử (500 TCN), Phật giáo, Do Thái giáo, Kitô giáo, Hồi giáo, Hinduism. Đây có lẽ là nguyên lý đạo đức phổ quát nhất của nhân loại. Kant hệ thống hóa: <b>Categorical Imperative</b>. Game Theory hiện đại xác nhận: trong game lặp đi lặp lại, <b>Tit-for-Tat with forgiveness</b> là chiến lược tối ưu — gần nhất với Golden Rule.`,
+    example:"Robert Axelrod trong tournaments game theory: chiến lược 'Tit-for-Tat' (làm điều người kia vừa làm với bạn) luôn thắng trong dài hạn. Đạo đức và hiệu quả hội tụ.",
+    tags:["Golden Rule","Ethics","Game Theory"]
+  },
+  {
+    id:69, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Trung Đạo — Con Đường Giữa", en:"Middle Way — The Golden Mean",
+    quote:"Đức hạnh là điểm giữa của hai thái cực. — Aristotle",
+    content:`Aristotle và Phật Thích Ca — hai nhà tư tưởng vĩ đại của thế kỷ 5 TCN — độc lập đi đến cùng một kết luận: <b>Con đường giữa là con đường khôn ngoan</b>. Aristotle: <b>Golden Mean</b> — dũng cảm là giữa nhút nhát và liều lĩnh; hào phóng là giữa keo kiệt và phung phí. Phật giáo: <b>Trung Đạo</b> — giữa khổ hạnh cực đoan và khoái lạc cực đoan. Trong kinh tế, kinh điển: <b>Diminishing Returns</b> — tối ưu nằm ở đâu đó giữa 0 và vô cực.`,
+    example:"Tập thể dục: quá ít → không có ích. Quá nhiều → overtraining, chấn thương. Điểm tối ưu nằm ở giữa. Golden Mean không phải là thỏa hiệp tầm thường — là tìm ra điểm cân bằng tối ưu.",
+    tags:["Golden Mean","Middle Way","Optimization"]
+  },
+  {
+    id:70, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Vô Vi — Hành Động Bằng Không Hành Động", en:"Wu Wei — Action through Non-Action",
+    quote:"Người giỏi nhất không tự ý thức về tài năng của mình. — Lão Tử",
+    content:`<b>Wu Wei (Vô Vi)</b> — một trong những khái niệm sâu sắc nhất của Đạo Đức Kinh. Không phải là thụ động, mà là hành động hoàn toàn phù hợp với tự nhiên của sự vật, không cưỡng ép, không chống lại dòng chảy. Nhà tâm lý học Csikszentmihalyi mô tả <b>Flow State</b> — trạng thái đỉnh cao khi kỹ năng và thách thức cân bằng hoàn hảo, hành động diễn ra không tốn nỗ lực có ý thức. Đây có lẽ là mô tả khoa học chính xác nhất của Wu Wei.`,
+    example:"Cầu thủ NBA trong zone không suy nghĩ về từng bước dribble — cơ thể hành động mà ý thức không can thiệp. Nhạc sĩ cao cấp 'mất' vào âm nhạc. Đây là Wu Wei trong thực hành hiện đại.",
+    tags:["Wu Wei","Flow State","Effortless Action"]
+  },
+  {
+    id:71, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Nghịch Lý Của Khổ Đau", en:"Paradox of Suffering",
+    quote:"Khổ đau không thể tránh khỏi. Bi thương là lựa chọn. — Haruki Murakami",
+    content:`Phật giáo dạy: <b>Dukkha (Khổ)</b> là Thánh Đế đầu tiên — khổ đau là bản chất của tồn tại có điều kiện. Nhưng <b>khổ đau ≠ đau khổ</b>. Đau là không thể tránh; đau khổ (suffering) là kết quả của chống lại đau. Stoic đồng thuận: <b>đau thể xác là sự kiện trung tính — tâm trí mới là nguồn gốc của khổ đau</b>. Viktor Frankl: giữa kích thích và phản ứng là tự do của con người.`,
+    example:"Mất việc làm (đau — sự kiện thực) → 'Tôi vô dụng, cuộc đời tôi xong' (suffering — phán đoán thêm vào). Phán đoán thứ hai là nơi tự do và thay đổi nằm.",
+    tags:["Suffering","Acceptance","Stoic Resilience"]
+  },
+  {
+    id:72, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Bản Thể Học Của Ngôn Ngữ", en:"Language Shapes Reality",
+    quote:"Giới hạn ngôn ngữ của tôi là giới hạn thế giới của tôi. — Wittgenstein",
+    content:`Wittgenstein và Sapir-Whorf hypothesis: <b>ngôn ngữ không chỉ mô tả thực tế mà định hình cách ta nhận thức thực tế</b>. Người Inuit có hơn 50 từ cho "tuyết" vì họ cần phân biệt — và do đó họ nhìn thấy sự khác biệt mà người khác không thấy. Trong kinh doanh: có từ ngữ chính xác cho một vấn đề là bước đầu tiên để giải quyết nó. Đặt tên cho cảm xúc (<b>Name it to tame it</b>) giảm cường độ cảm xúc theo nghiên cứu neuroscience.`,
+    example:"'Thất bại' vs 'Thông tin phản hồi'. Cùng một sự kiện, nhưng từ ngữ khác nhau dẫn đến phản ứng và hành động hoàn toàn khác nhau. Vocabulary là leverage.",
+    tags:["Language","Framing Effect","Conceptual Thinking"]
+  },
+  {
+    id:73, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Nhận Thức Luận — Làm Thế Nào Ta Biết?", en:"Epistemology — How Do We Know?",
+    quote:"Tôi nghĩ, vậy tôi tồn tại. — Descartes",
+    content:`Descartes bắt đầu từ hoài nghi triệt để và tìm ra điều không thể hoài nghi: hành động suy nghĩ chứng minh sự tồn tại của người suy nghĩ. Từ đó ông xây dựng lại tri thức. Phương pháp này — <b>Radical Doubt</b> — là nguồn gốc của tư duy khoa học hiện đại: đặt câu hỏi với mọi giả định, kể cả giả định bạn cho là hiển nhiên. <b>Epistemic Auditing</b>: định kỳ kiểm tra lại những gì bạn "biết" và tại sao bạn tin vào đó.`,
+    example:"Bạn 'biết' gì về thị trường, về người bạn đời, về khả năng của mình? Truy nguồn: đây là dữ liệu thực sự quan sát được, hay là niềm tin từ lâu chưa được kiểm tra?",
+    tags:["Epistemology","Radical Doubt","Knowledge Sources"]
+  },
+  {
+    id:74, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Tính Tương Đối Của Quan Điểm", en:"Perspectivism",
+    quote:"Không có sự thật, chỉ có diễn giải. — Nietzsche",
+    content:`Nietzsche đề xuất <b>Perspectivism</b>: mọi tri thức đều được nhìn từ một quan điểm cụ thể — không có "cái nhìn từ không đâu cả" (view from nowhere). Điều này không dẫn đến chủ nghĩa tương đối tuyệt đối, mà đến <b>Radical Openness</b>: nhiều quan điểm cùng có thể đúng, và sự thật đầy đủ hơn đến từ tổng hợp nhiều góc nhìn. Phật giáo: <b>Upāya (Phương Tiện Thiện Xảo)</b> — cùng một thực tế có thể được trình bày khác nhau cho những người khác nhau.`,
+    example:"Cùng một cuộc tranh luận có thể được giải thích: người A thấy B vô lý, người B thấy A không lắng nghe, quan sát viên thấy cả hai đều bảo vệ nhu cầu an toàn chưa được thỏa mãn. Ba sự thật cùng tồn tại.",
+    tags:["Perspectivism","Multiple Frames","Radical Openness"]
+  },
+  {
+    id:75, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Câu Hỏi Tốt Hơn Câu Trả Lời", en:"Questions over Answers",
+    quote:"Chất lượng của câu hỏi quyết định chất lượng của cuộc đời. — Tony Robbins",
+    content:`Socratic Method không cung cấp câu trả lời — nó dạy đặt câu hỏi đúng. <b>Good questions dissolve problems</b> — câu hỏi đúng thường làm cho vấn đề biến mất hoặc tự giải quyết. Einstein nói: nếu có 1 giờ để giải quyết vấn đề, ông sẽ dành 55 phút để định nghĩa lại vấn đề. <b>Problem Reframing</b>: thay đổi câu hỏi thay đổi toàn bộ không gian giải pháp. Lão Tử: câu hỏi biết câu trả lời thì không phải câu hỏi thật.`,
+    example:"'Làm sao tôi tăng doanh thu?' → Reframe: 'Khách hàng nào tôi nên KHÔNG phục vụ?' Câu hỏi khác mở ra giải pháp khác. Tesla không hỏi 'làm sao cải thiện xe xăng' mà hỏi 'nếu xe chạy điện từ đầu sẽ khác gì?'",
+    tags:["Socratic Method","Reframing","Question Quality"]
+  },
+  {
+    id:76, cat:"triet-hoc", catLabel:"🏛️ Triết Học",
+    vi:"Tự Siêu Việt — Vượt Qua Bản Thân", en:"Self-Transcendence",
+    quote:"Con người là cái gì đó phải vượt qua chính nó. — Nietzsche",
+    content:`Nietzsche đề xuất <b>Übermensch (Siêu Nhân)</b> không phải là kẻ bạo lực mà là người vượt qua những giới hạn của bản thân, tự tạo ra giá trị. Maslow đặt <b>Self-Transcendence</b> như đỉnh tháp nhu cầu — vượt qua cả self-actualization: sống vì điều gì đó lớn hơn bản thân. Frankl gọi là <b>Noogenic</b> motivation — động lực từ ý nghĩa vượt ngã. Phật giáo: <b>Vô Ngã (Anatta)</b> — giải thoát đến từ việc nhận ra không có "ngã" cố định để bảo vệ.`,
+    example:"Nhà thiên văn học nhìn vào vũ trụ tỷ tỷ thiên hà và cảm nhận sự nhỏ bé của mình — và nghịch lý, điều đó mang lại bình yên. Awe experience kích hoạt self-transcendence.",
+    tags:["Self-Transcendence","Meaning","Übermensch"]
+  },
+
+  // === TÂM LÝ ===
+  {
+    id:77, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Lý Thuyết Gắn Bó", en:"Attachment Theory",
+    quote:"Nhu cầu an toàn là nhu cầu con người sâu sắc nhất.",
+    content:`John Bowlby và Mary Ainsworth phát triển <b>Attachment Theory</b>: trẻ em cần <b>Safe Base</b> — người chăm sóc đáng tin cậy — để khám phá thế giới an toàn. Kiểu gắn bó thời thơ ấu (secure, anxious, avoidant, disorganized) ảnh hưởng đến mọi mối quan hệ trong cuộc đời. Tin tốt: <b>attachment style có thể thay đổi</b> qua mối quan hệ chữa lành và liệu pháp. Triết học Phật giáo: <b>Upādāna (chấp thủ)</b> — bám víu là nguồn gốc của đau khổ.`,
+    example:"Người có anxious attachment thường kiểm tra điện thoại liên tục chờ tin nhắn từ người yêu, lo lắng bị bỏ rơi dù không có dấu hiệu thực sự. Nhận ra pattern là bước đầu thay đổi.",
+    tags:["Attachment Theory","Safe Base","Relationship Patterns"]
+  },
+  {
+    id:78, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Trí Tuệ Cảm Xúc", en:"Emotional Intelligence",
+    quote:"IQ đưa bạn vào nghề. EQ quyết định bạn thành công đến đâu. — Daniel Goleman",
+    content:`Daniel Goleman định nghĩa <b>Emotional Intelligence (EQ)</b> gồm 5 thành phần: tự nhận thức, tự kiểm soát, động lực nội tại, đồng cảm, và kỹ năng xã hội. Nghiên cứu Harvard: EQ là yếu tố dự báo thành công trong sự nghiệp và cuộc sống quan trọng hơn IQ. Triết học Nho giáo: <b>Tự Tri</b> (tự biết mình) và <b>Nhân</b> (lòng nhân ái) — hai trụ cột của EQ — được đặt cao hơn tri thức thuần túy.`,
+    example:"Người IQ cao nhưng EQ thấp thường phá hủy mối quan hệ, gây xung đột không cần thiết, không tạo được trust. Người EQ cao — dù IQ trung bình — thường dẫn dắt nhóm và tổ chức hiệu quả hơn nhiều.",
+    tags:["Emotional Intelligence","Self-Awareness","Empathy"]
+  },
+  {
+    id:79, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Hiệu Ứng Dunning-Kruger", en:"Dunning-Kruger Effect",
+    quote:"Người dốt thường tự tin, người giỏi thường hoài nghi.",
+    content:`David Dunning và Justin Kruger phát hiện: <b>kỹ năng cần thiết để đánh giá chính xác một lĩnh vực cũng là kỹ năng cần thiết để thực hiện tốt trong lĩnh vực đó</b>. Người kém năng lực thiếu metacognitive skill để nhận ra sự kém cỏi của mình. Người giỏi biết đủ để thấy rõ những gì họ chưa biết. Đây là lý do <b>Beginner's Confidence</b> thường cao hơn Expert's Confidence. Khổng Tử: "Biết điều mình biết và biết điều mình không biết — đó là tri thức."`,
+    example:"Sinh viên năm nhất y khoa thường nghĩ mình sắp là bác sĩ giỏi. Bác sĩ 20 năm kinh nghiệm thường nói 'tôi vẫn đang học.' Sự khiêm nhường tăng theo năng lực thực sự.",
+    tags:["Dunning-Kruger","Metacognition","Intellectual Humility"]
+  },
+  {
+    id:80, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Tâm Lý Xã Hội — Sức Mạnh Của Bối Cảnh", en:"Situational Power",
+    quote:"Chúng ta tin rằng con người quyết định hành động của họ. Thực ra, bối cảnh quyết định nhiều hơn ta nghĩ.",
+    content:`Zimbardo và Milgram thực nghiệm cho thấy: <b>bối cảnh và quyền lực xã hội có thể khiến người bình thường làm điều phi thường tệ hoặc tốt</b>. <b>Fundamental Attribution Error</b>: ta thường quy hành động của người khác cho tính cách (disposition) của họ, trong khi bỏ qua ảnh hưởng của tình huống. Hàm ý: khi ai đó làm điều tệ, đừng chỉ phán xét con người — hãy xem xét hệ thống và tình huống đã cho phép điều đó xảy ra.`,
+    example:"Good Samaritan experiment: sinh viên thần học trên đường đi giảng về người Samaritan tốt lành đã bước qua người cần giúp vì... họ đang vội. Tình huống, không phải tính cách, quyết định hành động.",
+    tags:["Situational Attribution","Fundamental Error","Environment"]
+  },
+  {
+    id:81, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Ảo Giác Kiểm Soát", en:"Illusion of Control",
+    quote:"Con người muốn tin rằng họ kiểm soát được nhiều hơn thực tế.",
+    content:`Ellen Langer nghiên cứu <b>Illusion of Control</b>: người chơi xổ số có cơ hội chọn số của mình sẽ từ chối bán vé cho người khác với giá cao hơn — như thể lựa chọn của họ ảnh hưởng đến kết quả ngẫu nhiên. <b>Overconfidence Effect</b>: 85% lái xe tự đánh giá mình trên mức trung bình — điều tất nhiên là bất khả. Triết học Thiền: nhận ra giới hạn của kiểm soát mang lại bình an, không phải yếu đuối.`,
+    example:"Trader mới có chuỗi thắng nhờ thị trường tăng (may mắn) nhưng quy cho kỹ năng của mình → illusion of control → trade lớn hơn → thị trường quay chiều → mất tất cả.",
+    tags:["Illusion of Control","Overconfidence","Randomness"]
+  },
+  {
+    id:82, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Hiệu Ứng Bàng Quan Của Khán Giả", en:"Bystander Effect",
+    quote:"Càng nhiều người chứng kiến, càng ít người giúp đỡ.",
+    content:`John Darley và Bibb Latané nghiên cứu <b>Bystander Effect</b>: khi đám đông, mỗi cá nhân cảm thấy ít trách nhiệm hơn — <b>Diffusion of Responsibility</b>. Hàm ý: trong tập thể, mọi người mặc định người khác sẽ làm. Để đảo ngược: trong khủng hoảng, chỉ định cụ thể một người — "Bạn mặc áo xanh, gọi 115 ngay!" — loại bỏ diffusion. Nho giáo: <b>Nghĩa Vụ Đạo Đức</b> là cá nhân, không thể chia sẻ hoặc ủy thác.`,
+    example:"Kitty Genovese bị tấn công ở New York 1964 trước sự chứng kiến của 38 người — không ai gọi cảnh sát vì ai cũng nghĩ người khác đã gọi. Bystander Effect trong thực tế bi thảm.",
+    tags:["Bystander Effect","Responsibility","Social Influence"]
+  },
+  {
+    id:83, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Tự Hiện Thực Hóa — Tháp Nhu Cầu", en:"Self-Actualization — Maslow",
+    quote:"Nếu bạn có thể là thứ bạn muốn, bạn phải là thứ bạn muốn. — Maslow",
+    content:`Abraham Maslow đề xuất <b>Hierarchy of Needs</b>: Physiological → Safety → Love/Belonging → Esteem → Self-Actualization. Khi các nhu cầu cấp dưới được đáp ứng, nhu cầu phát triển (growth needs) nổi lên. <b>Self-Actualization</b> là trở thành đầy đủ nhất những gì bạn có thể trở thành. Tuy nhiên, nghiên cứu hiện đại cho thấy tháp không hoàn toàn theo thứ tự — người có thể theo đuổi ý nghĩa dù thiếu an toàn vật chất (Viktor Frankl trong trại tập trung).`,
+    example:"Maslow nghiên cứu những người xuất sắc nhất — Einstein, Lincoln, Harriet Tubman — và tổng hợp đặc điểm chung: xác thực, chấp nhận thực tại, tập trung vào vấn đề, không phụ thuộc vào xã hội, peak experiences.",
+    tags:["Hierarchy of Needs","Self-Actualization","Growth"]
+  },
+  {
+    id:84, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Hiệu Ứng Giả Dược — Sức Mạnh Của Niềm Tin", en:"Placebo Effect — Power of Belief",
+    quote:"Niềm tin chữa lành — và cũng có thể gây bệnh.",
+    content:`<b>Placebo Effect</b>: thuốc giả có thể tạo ra hiệu quả thực sự nếu bệnh nhân tin vào nó. Não tiết ra <b>Endorphins và Dopamine</b> thực sự. Mạnh hơn nữa: <b>Nocebo Effect</b> — niềm tin tiêu cực cũng có thể gây tổn hại thực sự. Henry Ford: "Dù bạn nghĩ mình có thể hay không thể — bạn đều đúng." Không phải lạc quan mù quáng, mà là nhận ra <b>belief is a causal force in reality</b>.`,
+    example:"Nghiên cứu của Ellen Langer: khách sạn nọ được nói công việc dọn phòng tương đương bài tập thể dục. Sau 4 tuần, nhóm này giảm cân, giảm huyết áp — nhóm kiểm soát không thay đổi dù làm công việc giống hệt. Belief changed biology.",
+    tags:["Placebo Effect","Belief Systems","Mind-Body Connection"]
+  },
+  {
+    id:85, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Trạng Thái Dòng Chảy — Flow", en:"Flow State",
+    quote:"Trong flow, thời gian biến mất và bạn trở thành hành động.",
+    content:`Mihaly Csikszentmihalyi mô tả <b>Flow</b> — trạng thái tối ưu khi: thách thức vừa đủ cao hơn kỹ năng, mục tiêu rõ ràng, phản hồi tức thì. Trong Flow: tự ý thức biến mất, thời gian bóp méo, và hiệu suất đạt đỉnh. Mọi truyền thống thiền định đều mô tả trạng thái này theo cách khác nhau: <b>Samādhi</b> (Phật giáo), <b>Mushin</b> (Thiền tông Nhật), <b>Wu Wei</b> (Đạo gia). Flow có thể được thiết kế bằng cách điều chỉnh thách thức và kỹ năng.`,
+    example:"Game thủ chuyên nghiệp ở trong flow hàng giờ — không ăn, không ngủ, không biết thời gian trôi. Game được thiết kế để tạo ra flow: thách thức tăng dần theo kỹ năng, feedback tức thì, mục tiêu rõ ràng.",
+    tags:["Flow State","Peak Performance","Optimal Experience"]
+  },
+  {
+    id:86, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Thiên Lệch Tiêu Cực", en:"Negativity Bias",
+    quote:"Tin xấu nhanh hơn tin tốt. Đau buồn sâu hơn vui mừng.",
+    content:`<b>Negativity Bias</b>: não người được thiết kế để chú ý đến và phản ứng mạnh hơn với thông tin tiêu cực — đây là cơ chế sinh tồn tiến hóa (bỏ lỡ hổ = chết; bỏ lỡ quả ngon = tiếc). Kahneman: mất $100 đau gấp đôi được $100 vui. Hàm ý: cần <b>5 tương tác tích cực để bù đắp 1 tương tác tiêu cực</b> trong mối quan hệ (John Gottman). Thực hành biết ơn và chú ý có chủ đích đến điều tốt là cách chủ động bù đắp Negativity Bias.`,
+    example:"Bạn có 10 phản hồi tốt và 1 phản hồi xấu cho bài thuyết trình. Bạn suy nghĩ về điều gì khi về nhà? Negativity Bias: não tự động khuếch đại phản hồi xấu, bỏ qua 10 phản hồi tốt.",
+    tags:["Negativity Bias","Loss Aversion","Positive Attention"]
+  },
+  {
+    id:87, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Bản Sắc Xã Hội Và Phân Cực", en:"Social Identity and Tribalism",
+    quote:"Ta định nghĩa bản thân qua nhóm ta thuộc về — và qua nhóm ta không thuộc về.",
+    content:`Henri Tajfel phát triển <b>Social Identity Theory</b>: con người định nghĩa mình qua thành viên nhóm — gia đình, quốc gia, đội bóng, đảng phái, tôn giáo. Khi nhóm bị đe dọa, bản sắc bị đe dọa. <b>In-group Favoritism</b> và <b>Out-group Derogation</b> là tự động và không có ý thức. Internet và mạng xã hội khuếch đại tribal thinking. Giải pháp: <b>nhận thức rõ các nhóm ta thuộc về và cách chúng ảnh hưởng phán đoán</b>.`,
+    example:"Người theo đội A sẽ nhớ những pha phạm lỗi của đội B nhiều hơn đội A, dù bóng chứng minh ngược lại. Social identity hijacks objectivity.",
+    tags:["Tribalism","In-group Bias","Identity"]
+  },
+  {
+    id:88, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Tâm Lý Chứng Nhân", en:"Witness Consciousness",
+    quote:"Hãy quan sát bản thân như bạn quan sát người khác.",
+    content:`Trong tâm lý học transpersonal và thiền định, <b>Witness Consciousness</b> là khả năng quan sát tư duy và cảm xúc của mình từ vị trí không bị cuốn vào. Đây là tâm thức cao hơn System 1 và System 2 — tâm thức quan sát cả hai. <b>Defusion</b> trong ACT (Acceptance and Commitment Therapy): "Tôi không phải là suy nghĩ của tôi — tôi là người đang có suy nghĩ đó." Khoảng cách này là nền tảng của freedom.`,
+    example:"Thiền định: không phải 'Tôi đang buồn' mà 'Có cảm giác buồn đang xuất hiện trong tâm trí này.' Thay đổi chủ ngữ tạo ra khoảng cách và tự do. Nhà thần kinh học gọi đây là reappraisal.",
+    tags:["Witness Consciousness","Defusion","Mindfulness"]
+  },
+  {
+    id:89, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Lý Thuyết Vùng Phát Triển Gần", en:"Zone of Proximal Development",
+    quote:"Học tốt nhất xảy ra ở ngay ranh giới giữa biết và không biết.",
+    content:`Vygotsky phát triển <b>Zone of Proximal Development (ZPD)</b>: vùng giữa những gì học sinh có thể làm một mình và những gì họ có thể làm với sự hướng dẫn. Học tập tốt nhất xảy ra trong ZPD — không quá dễ (boring), không quá khó (anxiety). Điều này giống với <b>Flow Theory</b> của Csikszentmihalyi và <b>Deliberate Practice</b> của Ericsson: luôn ở ngay ngoài comfort zone. Triết học Nho giáo: <b>học hỏi từ người thầy giỏi</b> — người biết đúng chỗ để thách thức.`,
+    example:"Tập piano: bài quá dễ → chán. Bài quá khó → nản. Bài vừa đủ thách thức hiện tại kỹ năng → progress tối đa. ZPD không phải 'khó' — mà là 'vừa đúng mức khó'.",
+    tags:["ZPD","Deliberate Challenge","Learning Optimization"]
+  },
+  {
+    id:90, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Tự Hiệu Quả — Tin Vào Năng Lực Bản Thân", en:"Self-Efficacy",
+    quote:"Niềm tin vào năng lực tự thực hiện là nền tảng của hành động.",
+    content:`Albert Bandura phát triển khái niệm <b>Self-Efficacy</b>: niềm tin vào khả năng thực hiện một hành động cụ thể và đạt kết quả mong muốn. Khác với self-esteem (cảm giác về giá trị bản thân), self-efficacy là đánh giá về năng lực cụ thể. Bốn nguồn xây dựng self-efficacy: <b>Mastery Experiences</b> (kinh nghiệm thành công), Vicarious Learning, Social Persuasion, và Physiological States. Điều quan trọng: self-efficacy là domain-specific — bạn có thể tự tin về nấu ăn nhưng không tự tin về toán học.`,
+    example:"Trẻ em được khen về 'nỗ lực' (process praise) xây dựng growth mindset và self-efficacy. Trẻ được khen về 'thông minh' (person praise) sợ thách thức vì lo mất danh hiệu 'thông minh'.",
+    tags:["Self-Efficacy","Growth Mindset","Confidence"]
+  },
+  {
+    id:91, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Tư Duy Phát Triển Không Giới Hạn", en:"Growth Mindset",
+    quote:"Năng lực không phải điểm xuất phát — đó là điểm kết thúc của nỗ lực. — Carol Dweck",
+    content:`Carol Dweck phân biệt <b>Fixed Mindset</b> (tài năng là cố định) và <b>Growth Mindset</b> (tài năng có thể phát triển qua nỗ lực). Người Fixed Mindset tránh thách thức, từ bỏ khi gặp khó, thấy nỗ lực là yếu đuối. Người Growth Mindset xem thách thức là cơ hội, kiên trì khi khó, thấy nỗ lực là con đường. Nghiên cứu Dweck cho thấy mindset có thể thay đổi, và can thiệp đơn giản (dạy về neuroplasticity) có thể chuyển từ fixed sang growth.`,
+    example:"Sau khi thất bại bài kiểm tra, học sinh Fixed: 'Mình không giỏi môn này.' Học sinh Growth: 'Mình chưa giỏi môn này.' Từ 'chưa' (yet) là từ quan trọng nhất trong Growth Mindset.",
+    tags:["Growth Mindset","Neuroplasticity","Learning Orientation"]
+  },
+  {
+    id:92, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Hệ Thống Phần Thưởng — Dopamine", en:"Reward Systems — Dopamine",
+    quote:"Não không thưởng bạn cho việc đạt được — nó thưởng bạn cho việc đang tiến tới.",
+    content:`Neuroscience khám phá: <b>Dopamine</b> không phải là chất hóa học của khoái lạc — là chất hóa học của <b>anticipation và desire</b>. Não tiết dopamine nhiều nhất khi đang tìm kiếm phần thưởng, không phải khi nhận được. Điều này giải thích tại sao đạt được mục tiêu thường ít thỏa mãn hơn mong đợi, và tại sao quá trình theo đuổi thường thú vị hơn kết quả. <b>Variable Reward</b> (phần thưởng không đoán được) kích hoạt dopamine mạnh nhất — đây là cơ chế gây nghiện của mạng xã hội, gambling, và điện thoại.`,
+    example:"Bạn chờ email quan trọng: mỗi lần check email là một đợt dopamine nhỏ (anticipation). Khi email đến và không như ý — dopamine giảm. Social media dùng variable reward để giữ bạn scroll mãi không thôi.",
+    tags:["Dopamine","Reward Systems","Anticipation"]
+  },
+  {
+    id:93, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Nghịch Lý Của Lựa Chọn Nghề Nghiệp", en:"Career Paradox — Passion vs Skill",
+    quote:"Đừng theo đuổi đam mê. Hãy giỏi đến mức họ không thể bỏ qua bạn. — Cal Newport",
+    content:`"Follow your passion" là lời khuyên phổ biến nhưng có vấn đề: đam mê thường theo sau kỹ năng và thành thạo, không phải ngược lại. Cal Newport trong <b>So Good They Can't Ignore You</b>: thay vì tìm công việc của đam mê sẵn có, hãy xây dựng <b>Career Capital</b> (kỹ năng hiếm và có giá trị) → điều này tạo ra autonomy, impact, và cuối cùng là passion. Nghiên cứu Amy Wrzesniewski: giáo viên xem công việc là Calling (thiên chức) không khác gì người xem nó là Job ở thời điểm ban đầu — sự khác biệt đến từ quá trình tích lũy.`,
+    example:"Steve Jobs nói 'follow your passion' nhưng thực ra ông không passionate về máy tính ban đầu — ông passionate về kiếm tiền cho hành trình thiền định Ấn Độ. Career Capital mới là nguồn gốc passion sau này.",
+    tags:["Career Capital","Mastery","Passion Development"]
+  },
+  {
+    id:94, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Hiệu Ứng Tai Cocktail", en:"Cocktail Party Effect",
+    quote:"Não bạn lọc thế giới theo những gì bạn quan tâm.",
+    content:`<b>Cocktail Party Effect</b>: trong tiếng ồn của buổi tiệc, não bạn ngay lập tức nhận ra tên mình được gọi từ xa. Đây là minh chứng cho <b>Selective Attention</b> và <b>Reticular Activating System (RAS)</b> — bộ lọc của não, ưu tiên thông tin phù hợp với mục tiêu và mối quan tâm hiện tại. Hàm ý thực tế: khi bạn xác định mục tiêu rõ ràng, não bắt đầu "nhìn thấy" cơ hội liên quan mà trước đây vô hình.`,
+    example:"Bạn mua xe Honda màu xanh. Đột nhiên bạn thấy xe Honda màu xanh ở khắp nơi — chúng không mới xuất hiện, bạn chỉ mới bắt đầu chú ý. RAS được lập trình lại.",
+    tags:["Selective Attention","RAS","Goal Setting"]
+  },
+  {
+    id:95, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Lý Thuyết Bản Thân Thực Sự", en:"Authentic Self",
+    quote:"Điều bạn là trong bóng tối mới là con người thật của bạn.",
+    content:`Carl Rogers phát triển <b>Person-Centered Theory</b>: mỗi người có <b>Actualizing Tendency</b> — xu hướng tự nhiên hướng đến phát triển và trở thành chính mình đầy đủ. Nhưng <b>Conditions of Worth</b> (điều kiện để được yêu thương từ thời thơ ấu) tạo ra <b>Ideal Self</b> không phù hợp với <b>Real Self</b>, gây ra anxietycẩn. Triết học Đạo: <b>Bản Tính (Xing)</b> — mỗi vật có bản tính riêng và phát triển tốt nhất khi sống thuận với bản tính đó.`,
+    example:"Đứa trẻ tự nhiên thích vẽ nhưng được dạy 'nghệ thuật không kiếm được tiền' → ép mình vào kế toán → depression sau 30 năm. Authentic Self bị chôn vùi, không biến mất.",
+    tags:["Authentic Self","Congruence","Self-Actualization"]
+  },
+  {
+    id:96, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Kết Nối Tối Thượng — Tình Yêu Như Hành Động", en:"Love as Practice",
+    quote:"Tình yêu không phải cảm xúc — đó là hành động và cam kết. — Erich Fromm",
+    content:`Erich Fromm trong <b>The Art of Loving</b>: tình yêu là <b>kỹ năng được học</b>, không phải cảm xúc ngẫu nhiên "rơi vào". Cần thực hành giống như bất kỳ nghệ thuật nào: kiến thức, nỗ lực, và kỷ luật. Từ điển tiếng Hy Lạp có 6 từ cho "tình yêu": <b>Eros</b> (lãng mạn), <b>Philia</b> (tình bạn), <b>Storge</b> (gia đình), <b>Agape</b> (vô điều kiện), <b>Ludus</b> (vui đùa), <b>Pragma</b> (trưởng thành). Mối quan hệ sâu sắc nhất cần tất cả sáu loại.`,
+    example:"Cặp đôi 40 năm hạnh phúc không 'may mắn gặp đúng người' — họ chọn nhau mỗi ngày và liên tục đầu tư vào mối quan hệ. Tình yêu là verb, không phải noun.",
+    tags:["Love as Skill","Agape","Relationship Investment"]
+  },
+  {
+    id:97, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Sự Phục Hồi Như Cơ Bắp", en:"Resilience as Muscle",
+    quote:"Chúng ta không tránh được bão. Chúng ta học cách nhảy trong mưa.",
+    content:`<b>Resilience</b> không phải đặc tính bẩm sinh — là kỹ năng có thể xây dựng. Martin Seligman nghiên cứu <b>Post-Traumatic Growth</b>: nhiều người trải qua chấn thương không chỉ hồi phục mà trở nên mạnh mẽ hơn ở các khía cạnh cụ thể. Phật giáo dạy <b>Antifragility</b> (trước khi Nassim Taleb đặt tên): những thứ tốt hơn khi đối mặt với khổ đau và thử thách. Stoic: "Không có gì xảy ra với người đức hạnh — mọi thứ đều có thể được biến thành cơ hội."`,
+    example:"Viktor Frankl mất vợ, cha mẹ, anh em trong Holocaust — nhưng tìm thấy trong trải nghiệm đó ý nghĩa của Logotherapy và viết Man's Search for Meaning. Đây là Post-Traumatic Growth ở mức độ tột cùng.",
+    tags:["Resilience","Post-Traumatic Growth","Antifragility"]
+  },
+  {
+    id:98, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Thiên Kiến Hiện Tại — Cái Bẫy Của Bây Giờ", en:"Present Bias",
+    quote:"Cái bánh hôm nay đáng giá hai cái bánh ngày mai — trong tâm lý học tiến hóa.",
+    content:`<b>Present Bias</b> hay <b>Hyperbolic Discounting</b>: con người đánh giá phần thưởng hiện tại cao hơn phần thưởng tương lai một cách phi lý. Thời gian chờ không tuyến tính trong não: sự khác biệt giữa ngay bây giờ và 1 tuần nữa cảm thấy lớn hơn sự khác biệt giữa 10 năm và 10 năm 1 tuần. Điều này giải thích tại sao ta ăn không lành mạnh, không tiết kiệm, không tập thể dục — mặc dù hoàn toàn hiểu lợi ích dài hạn. <b>Commitment Devices</b> (Ulysses Contract) là giải pháp: ràng buộc bản thân ngày hôm nay để bảo vệ mình khỏi bản thân ngày mai.`,
+    example:"Ulysses trong thần thoại Hy Lạp ra lệnh trói mình vào cột buồm trước khi thuyền đi qua vùng Siren — biết rằng khi nghe tiếng hát mê hoặc, bản thân tương lai sẽ không thể kháng cự.",
+    tags:["Present Bias","Temporal Discounting","Commitment Devices"]
+  },
+  {
+    id:99, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Bản Năng Xã Hội — Gương Thần Kinh", en:"Mirror Neurons — Social Brain",
+    quote:"Ta cảm nhận được cảm xúc của người khác vì não ta mô phỏng chúng.",
+    content:`Giacomo Rizzolatti phát hiện <b>Mirror Neurons</b>: các tế bào thần kinh kích hoạt cả khi ta thực hiện hành động VÀ khi ta quan sát người khác thực hiện hành động đó. Đây là nền tảng sinh học của <b>Empathy</b> — ta cảm thấy vui khi người kia cười không phải vì lý trí mà vì não ta thực sự mô phỏng trạng thái đó. Hàm ý: ai bạn dành thời gian với ảnh hưởng sâu sắc đến cảm xúc và hành vi của bạn thông qua cơ chế vô thức này.`,
+    example:"Bạn dành thời gian với người bi quan → bạn sẽ bi quan hơn (không chỉ bị 'ảnh hưởng' tâm lý — mà não bạn thực sự học pattern của họ qua mirror neurons). Chọn người xung quanh là chọn phiên bản tương lai của bạn.",
+    tags:["Mirror Neurons","Empathy","Social Contagion"]
+  },
+  {
+    id:100, cat:"tam-ly", catLabel:"🧠 Tâm Lý",
+    vi:"Khoảnh Khắc Hiện Tại Là Tất Cả", en:"The Present Moment is All There Is",
+    quote:"Quá khứ là ký ức. Tương lai là tưởng tượng. Chỉ có bây giờ là thực. — Eckhart Tolle",
+    content:`Eckhart Tolle trong <b>The Power of Now</b>: tâm trí con người gần như liên tục sống trong quá khứ (hối tiếc, kỷ niệm) hoặc tương lai (lo âu, kế hoạch) — và bỏ lỡ khoảnh khắc hiện tại là nơi cuộc sống thực sự diễn ra. Phật giáo: <b>Sati (Chánh Niệm)</b> — chú ý hoàn toàn vào khoảnh khắc hiện tại không phán xét. Neuroscience: <b>Default Mode Network</b> hoạt động khi ta không tập trung, tạo ra "mind wandering" — và nghiên cứu cho thấy mind-wandering tương quan với unhappiness.`,
+    example:"Matthew Killingsworth tracking 2,250 người qua smartphone: người đang mind-wander (suy nghĩ về thứ khác) ít hạnh phúc hơn người tập trung vào hiện tại — bất kể họ đang làm gì. Present = Happy.",
+    tags:["Present Moment","Mindfulness","Sati"]
+  }
+];
+
+// === RENDER ===
+function getCatClass(cat) { return 'cat-'+cat; }
+
+function renderCards(items) {
+  const grid = document.getElementById('cardGrid');
+  document.getElementById('resultsCount').textContent = `Hiển thị ${items.length} / ${data.length} triết lý`;
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="no-results">Không tìm thấy triết lý nào phù hợp…</div>';
+    return;
+  }
+  grid.innerHTML = items.map(d => `
+    <div class="card ${getCatClass(d.cat)}" data-id="${d.id}">
+      <div class="card-header" onclick="toggleCard(${d.id})">
+        <span class="card-num">${String(d.id).padStart(2,'0')}</span>
+        <div class="card-title-wrap">
+          <div class="card-cat">${d.catLabel}</div>
+          <div class="card-title">${d.vi}</div>
+          <div class="card-en">${d.en}</div>
+        </div>
+        <span class="card-arrow">›</span>
+      </div>
+      <div class="card-body">
+        <div class="card-quote">${d.quote}</div>
+        <div class="card-text">${d.content}</div>
+        <div class="example-box">
+          <div class="example-label">Ví dụ thực tế</div>
+          <div class="example-text">${d.example}</div>
+        </div>
+        <div class="tags-wrap">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(id) {
+  const all = document.querySelectorAll('.card');
+  all.forEach(c => {
+    if (parseInt(c.dataset.id) === id) {
+      c.classList.toggle('open');
+    } else {
+      c.classList.remove('open');
+    }
+  });
+}
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+function applyFilters() {
+  let result = data;
+  if (currentFilter !== 'all') result = result.filter(d => d.cat === currentFilter);
+  if (currentSearch.trim()) {
+    const q = currentSearch.toLowerCase();
+    result = result.filter(d =>
+      d.vi.toLowerCase().includes(q) ||
+      d.en.toLowerCase().includes(q) ||
+      d.content.toLowerCase().includes(q) ||
+      d.tags.some(t => t.toLowerCase().includes(q))
+    );
+  }
+  renderCards(result);
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    currentFilter = this.dataset.filter;
+    applyFilters();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  currentSearch = this.value;
+  applyFilters();
+});
+
+renderCards(data);
+</script>
+</body>
+</html>
